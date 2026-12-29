@@ -1,0 +1,7 @@
+[profiles.default]
+
+[profiles.lapwing]
+system = "lapwing"
+
+[profiles.pinchord]
+system = "pinchord"

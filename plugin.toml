@@ -1,0 +1,18 @@
+format = 1
+
+[systems]
+english = "english/system.toml"
+lapwing = "lapwing/system.toml"
+pinchord = "pinchord/system.toml"
+
+[sources.plover]
+git = "https://github.com/openstenoproject/plover"
+rev = "05bc415a65292b3d85f9f695caf724ac215c759d"
+
+[sources.lapwing-aio]
+git = "https://github.com/aerickt/plover-lapwing-aio"
+rev = "ba917719aedd6c781794251a7ae555addd434b48" # 1.5.0
+
+[sources.pinchord]
+git = "https://grahp.dev/pinchord.git"
+rev = "1d88b014769fe66644776a878e87be45f5a8a8df" # Beta 31

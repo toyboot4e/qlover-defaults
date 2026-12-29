@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: toyboot4e/qlover
+          path: qlover
+          persist-credentials: false
+      # The toolchain is that of qlover.
+      - run: rustup toolchain install && cargo build -p qlover
+        working-directory: qlover
+      - run: qlover/target/debug/qlover plugin fetch .
+      - run: python3 scripts/check_plover.py
+      # The checkout is in a folder of the same name, which is then the folder of plugins.
+      - run: QLOVER_PLUGINS=$(dirname "$PWD") qlover/target/debug/qlover --config tests/doctor.toml doctor
+      - run: cargo test --manifest-path ../tests/Cargo.toml --config 'patch."https://github.com/toyboot4e/qlover".qlover.path="qlover"'
+        working-directory: qlover
