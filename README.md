@@ -45,3 +45,9 @@ qlover plugin fetch . # the dictionaries of the other projects, into sources/
 cargo test --manifest-path tests/Cargo.toml # with qlover
 python3 scripts/check_plover.py
 ```
+
+`nix develop` installs the Git hooks of `hk.pkl`. To run them on all files:
+
+```sh
+nix develop -c hk check --all
+```
