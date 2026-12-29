@@ -35,14 +35,14 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           package = qlover.packages.${system}.${name};
-          plugin = pkgs.runCommand "qlover-systems" { } ''
+          plugin = pkgs.runCommand "qlover-defaults" { } ''
             mkdir -p $out/sources
             ln -s ${files}/* $out
             ${nixpkgs.lib.concatStrings (
               nixpkgs.lib.mapAttrsToList (name: source: "ln -s ${source} $out/sources/${name}\n") sources
             )}
           '';
-          plugins = pkgs.linkFarm "qlover-plugins" { qlover-systems = plugin; };
+          plugins = pkgs.linkFarm "qlover-plugins" { qlover-defaults = plugin; };
         in
         pkgs.runCommand "${name}-with-systems"
           {

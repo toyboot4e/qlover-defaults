@@ -1,4 +1,4 @@
-# qlover-systems
+# qlover-defaults
 
 Plugin of [qlover](https://github.com/toyboot4e/qlover) with stenography systems, each a folder with a `system.toml` and
 its tables. `plugin.toml` lists them, and the projects that qlover fetches the other dictionaries from.
@@ -19,7 +19,7 @@ The README of each folder tells where the files come from. To update them, chang
 ## Usage
 
 ```sh
-qlover plugin install https://github.com/toyboot4e/qlover-systems
+qlover plugin install https://github.com/toyboot4e/qlover-defaults
 qlover plugin update # later
 ```
 
@@ -27,15 +27,15 @@ A profile then picks a system by name:
 
 ```toml
 [profiles.default]
-system = "qlover-systems/lapwing" # or "lapwing" if no other plugin has one
+system = "qlover-defaults/lapwing" # or "lapwing" if no other plugin has one
 ```
 
 With Nix, qlover comes with these systems:
 
 ```sh
-nix run github:toyboot4e/qlover-systems # GUI
-nix run github:toyboot4e/qlover-systems -- tui # TUI
-nix run github:toyboot4e/qlover-systems#qlover-tui # TUI, built without the GUI
+nix run github:toyboot4e/qlover-defaults # GUI
+nix run github:toyboot4e/qlover-defaults -- tui # TUI
+nix run github:toyboot4e/qlover-defaults#qlover-tui # TUI, built without the GUI
 ```
 
 ## Checks
