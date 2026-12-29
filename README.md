@@ -9,6 +9,11 @@ its tables. `plugin.toml` lists them, and the projects that qlover fetches the o
 | [lapwing](lapwing) | Lapwing, from plover-lapwing-aio | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
 | [pinchord](pinchord) | Pinchord Beta 31 | GPL-2.0, with the orthography rules of Plover |
 
+The repository as a whole is under the GPL, version 2 only, in [LICENSE](LICENSE). Files not derived from the projects
+above, such as the scripts, the tests and `flake.nix`, are
+[CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). `tests/pinchord_lookups.json` is derived from Pinchord and
+under its license.
+
 The README of each folder tells where the files come from. To update them, change the commit in `plugin.toml`.
 
 ## Usage
