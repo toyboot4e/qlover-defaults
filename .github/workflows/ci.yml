@@ -26,7 +26,7 @@ jobs:
           path: qlover
           persist-credentials: false
       # The toolchain is that of qlover.
-      - run: rustup toolchain install && cargo build -p qlover
+      - run: rustup toolchain install && cargo build -p qlover-app --no-default-features
         working-directory: qlover
       - run: qlover/target/debug/qlover plugin fetch .
       - run: python3 scripts/check_plover.py

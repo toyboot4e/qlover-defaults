@@ -50,20 +50,20 @@
             meta = { inherit (package.meta) description mainProgram; };
           }
           ''
-            makeWrapper ${package}/bin/${name} $out/bin/${name} --set-default QLOVER_PLUGINS ${plugins}
+            makeWrapper ${package}/bin/qlover $out/bin/qlover --set-default QLOVER_PLUGINS ${plugins}
           '';
     in
     {
       packages = forAllSystems (system: {
-        default = self.packages.${system}.qlover-gui;
+        default = self.packages.${system}.qlover;
         qlover = withSystems system "qlover";
         qlover-tui = withSystems system "qlover-tui";
-        qlover-gui = withSystems system "qlover-gui";
+        qlover-gui = self.packages.${system}.qlover;
       });
 
       checks = forAllSystems (system: {
         doctor = nixpkgs.legacyPackages.${system}.runCommand "doctor" { } ''
-          ${self.packages.${system}.qlover}/bin/qlover --config ${./tests/doctor.toml} doctor | tee $out
+          ${self.packages.${system}.qlover-tui}/bin/qlover --config ${./tests/doctor.toml} doctor | tee $out
         '';
       });
     };

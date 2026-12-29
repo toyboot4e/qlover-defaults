@@ -29,7 +29,8 @@ With Nix, qlover comes with these systems:
 
 ```sh
 nix run github:toyboot4e/qlover-systems # GUI
-nix run github:toyboot4e/qlover-systems#qlover-tui
+nix run github:toyboot4e/qlover-systems -- tui # TUI
+nix run github:toyboot4e/qlover-systems#qlover-tui # TUI, built without the GUI
 ```
 
 ## Checks
