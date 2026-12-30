@@ -38,6 +38,9 @@ nix run github:toyboot4e/qlover-defaults -- tui # TUI
 nix run github:toyboot4e/qlover-defaults#qlover-tui # TUI, built without the GUI
 ```
 
+To use them beside other plugins, give the package `plugin` of this flake to
+[qlover](https://github.com/toyboot4e/qlover/blob/main/docs/nix.md).
+
 ## Checks
 
 ```sh

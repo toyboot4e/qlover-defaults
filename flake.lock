@@ -73,11 +73,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798572123,
-        "narHash": "sha256-hObFBTuDTa86mYmFvTTQzWuQNmTg0TwSYsSIDCM0CSs=",
+        "lastModified": 1798625090,
+        "narHash": "sha256-FYwQn88CpYDKLUGFPxzccVUYzT6ZZOpLNm8Yb0bxqLI=",
         "owner": "toyboot4e",
         "repo": "qlover",
-        "rev": "2cad4732030cff97ef04ed07c967637377750dfe",
+        "rev": "640165909d8cee6cb52298c93c4a685bd4b94236",
         "type": "github"
       },
       "original": {
