@@ -30,16 +30,12 @@ A profile then picks a system by name:
 system = "qlover-defaults/lapwing" # or "lapwing" if no other plugin has one
 ```
 
-With Nix, qlover comes with these systems:
+With Nix, the flake of qlover has packages with these systems. See its
+[docs/nix.md](https://github.com/toyboot4e/qlover/blob/main/docs/nix.md) to install them.
 
 ```sh
-nix run github:toyboot4e/qlover-defaults # GUI
-nix run github:toyboot4e/qlover-defaults -- tui # TUI
-nix run github:toyboot4e/qlover-defaults#qlover-tui # TUI, built without the GUI
+nix run github:toyboot4e/qlover#with-defaults
 ```
-
-To use them beside other plugins, give the package `plugin` of this flake to
-[qlover](https://github.com/toyboot4e/qlover/blob/main/docs/nix.md).
 
 ## Checks
 
