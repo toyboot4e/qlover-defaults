@@ -8,8 +8,9 @@ its tables. `plugin.toml` lists them, and the projects that qlover fetches the o
 | [english](english)   | English Stenotype, from Plover   | GPL-2.0-or-later                                                                   |
 | [lapwing](lapwing)   | Lapwing, from plover-lapwing-aio | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
 | [pinchord](pinchord) | Pinchord Beta 31                 | GPL-2.0, with the orthography rules of Plover                                      |
+| [mejiro](mejiro)     | Mejiro, for Japanese             | GPL-3.0-or-later                                                                   |
 
-The repository as a whole is under the GPL, version 2 only, in [LICENSE](LICENSE). Files not derived from the projects
+The repository as a whole, but for `mejiro`, is under the GPL, version 2 only, in [LICENSE](LICENSE). Files not derived from the projects
 above, such as the scripts, the tests and `flake.nix`, are
 [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). `tests/pinchord_lookups.json` is derived from Pinchord and
 under its license.

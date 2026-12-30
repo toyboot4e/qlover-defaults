@@ -1,0 +1,37 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-2.json
+
+# Mejiro that types the kana keys of a JIS keyboard for an input method.
+format = 2
+name = "Mejiro (JIS kana)"
+version = "0.1.0"
+
+keys = "# S- T- K- N- Y- I- A- U- n- t- k- -S -T -K -N -Y -I -A -U -n -t -k *"
+
+program = "mejiro:mejiro.wasm"
+program_options = { output = "jis" }
+
+[keymaps.plover_hid]
+"#" = ["#1", "#2"]
+"S-" = ["S1-", "S2-"]
+"T-" = ["T-"]
+"K-" = ["K-"]
+"N-" = ["W-"]
+"Y-" = ["P-"]
+"I-" = ["H-"]
+"A-" = ["R-"]
+"U-" = ["*1", "*2"]
+"n-" = ["#3"]
+"t-" = ["A-"]
+"k-" = ["O-"]
+"-S" = ["-T", "-S"]
+"-T" = ["-L"]
+"-K" = ["-G"]
+"-N" = ["-B"]
+"-Y" = ["-P"]
+"-I" = ["-F"]
+"-A" = ["-R"]
+"-U" = ["*3", "*4"]
+"-n" = ["#4"]
+"-t" = ["-U"]
+"-k" = ["-E"]
+"*" = ["-D", "-Z"]

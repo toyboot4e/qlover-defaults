@@ -7,3 +7,12 @@ system = "lapwing"
 
 [profiles.pinchord]
 system = "pinchord"
+
+[profiles.mejiro]
+system = "mejiro"
+
+[profiles.mejiro-jis]
+system = "mejiro-jis"
+
+[profiles.mejiro-kana]
+system = "mejiro-kana"
