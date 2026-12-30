@@ -34,3 +34,5 @@ jobs:
       - run: QLOVER_PLUGINS=$(dirname "$PWD") qlover/target/debug/qlover --config tests/doctor.toml doctor
       - run: cargo test --manifest-path ../tests/Cargo.toml --config 'patch."https://github.com/toyboot4e/qlover".qlover.path="qlover"'
         working-directory: qlover
+      - run: cargo test --manifest-path ../mejiro/Cargo.toml
+        working-directory: qlover

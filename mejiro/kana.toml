@@ -7,7 +7,7 @@ version = "0.1.0"
 
 keys = "# S- T- K- N- Y- I- A- U- n- t- k- -S -T -K -N -Y -I -A -U -n -t -k *"
 
-program = "mejiro:mejiro.wasm"
+program = "mejiro.wasm"
 program_options = { output = "kana" }
 
 [keymaps.plover_hid]

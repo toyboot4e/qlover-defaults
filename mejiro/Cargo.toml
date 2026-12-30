@@ -1,0 +1,24 @@
+[package]
+name = "qlover-mejiro"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Mejiro, a steno system for Japanese, as a program of qlover"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mejiro-engine = { git = "https://github.com/JEEBIS27/Mejiro_Engine", rev = "78a6865709df22ec274da05b1316eac0730f9b75" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+proptest = "1.12.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

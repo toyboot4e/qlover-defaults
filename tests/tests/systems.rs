@@ -57,11 +57,11 @@ fn default_dictionaries_lose_no_entries() {
 /// Checks that the systems of Mejiro load its program, which conjugates a verb across strokes.
 #[test]
 fn mejiro_conjugates_across_strokes() {
-    let module = Path::new(env!("CARGO_MANIFEST_DIR")).join("../sources/mejiro/mejiro.wasm");
+    let module = Path::new(env!("CARGO_MANIFEST_DIR")).join("../mejiro/mejiro.wasm");
     let module = fs::read(module).unwrap();
     for file in ["system", "jis", "kana"] {
         let mut system = DataSystem::from_toml(&read(&format!("mejiro/{file}.toml"))).unwrap();
-        assert_eq!(system.program_file(), Some("mejiro:mejiro.wasm"));
+        assert_eq!(system.program_file(), Some("mejiro.wasm"));
         system.load_program(&module).unwrap();
         let mut translator = Translator::new();
         for (steno, output) in [

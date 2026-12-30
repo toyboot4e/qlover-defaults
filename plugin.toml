@@ -21,7 +21,3 @@ rev = "ba917719aedd6c781794251a7ae555addd434b48"  # 1.5.0
 [sources.pinchord]
 git = "https://grahp.dev/pinchord.git"
 rev = "1d88b014769fe66644776a878e87be45f5a8a8df"  # Beta 31
-
-[sources.mejiro]
-git = "https://github.com/toyboot4e/qlover-mejiro"
-rev = "cd3398f8dab448216515615e863e0c61a7543477"
