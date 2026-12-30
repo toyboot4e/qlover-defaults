@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/toyboot4e/qlover/release/schema/config.json
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/config.json
 
 [profiles.default]
 
