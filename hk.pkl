@@ -2,12 +2,10 @@ amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
 steps {
-    // Formats as `treefmt.toml` tells. It cannot check without formatting, so a check does too.
+    // Formats as `treefmt.toml` tells. It has no check, as treefmt cannot check without formatting.
     ["treefmt"] {
         glob = List("**/*.rs", "**/*.nix", "**/*.md", "treefmt.toml", "tombi.toml", "plugin.toml", "*/system.toml", "tests/doctor.toml")
-        check = "treefmt --fail-on-change --quiet {{files}}"
         fix = "treefmt --quiet {{files}}"
-        check_first = false
         exclusive = true
     }
     // Checks the files against the schemas that they name, or only warns if it cannot fetch them.
