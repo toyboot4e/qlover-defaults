@@ -10,6 +10,11 @@ steps {
         fix = "rustfmt --edition 2024 {{files}}"
     }
     ["nix_fmt"] = Builtins.nix_fmt
+    // Checks the files against the schemas that they name, or only warns if it cannot fetch them.
+    ["tombi"] {
+        glob = List("plugin.toml", "*/system.toml", "tests/doctor.toml")
+        check = "tombi lint {{files}}"
+    }
     ["rumdl"] = Builtins.rumdl
     ["actionlint"] = Builtins.actionlint
     ["newlines"] = Builtins.newlines

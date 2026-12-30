@@ -1,3 +1,4 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/release/schema/system-1.json
 # Lapwing, as in `plover_lapwing/system.py` of plover-lapwing-aio: English Stenotype but for the number key,
 # which the upper left key presses, and the dictionaries.
 format = 1

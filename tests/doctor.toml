@@ -1,3 +1,4 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/release/schema/config.json
 [profiles.default]
 
 [profiles.lapwing]
