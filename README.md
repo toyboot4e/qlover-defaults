@@ -3,11 +3,11 @@
 Plugin of [qlover](https://github.com/toyboot4e/qlover) with stenography systems, each a folder with a `system.toml` and
 its tables. `plugin.toml` lists them, and the projects that qlover fetches the other dictionaries from.
 
-| Folder | System | License |
-|--------|--------|---------|
-| [english](english) | English Stenotype, from Plover | GPL-2.0-or-later |
-| [lapwing](lapwing) | Lapwing, from plover-lapwing-aio | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
-| [pinchord](pinchord) | Pinchord Beta 31 | GPL-2.0, with the orthography rules of Plover |
+| Folder               | System                           | License                                                                            |
+|----------------------|----------------------------------|------------------------------------------------------------------------------------|
+| [english](english)   | English Stenotype, from Plover   | GPL-2.0-or-later                                                                   |
+| [lapwing](lapwing)   | Lapwing, from plover-lapwing-aio | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
+| [pinchord](pinchord) | Pinchord Beta 31                 | GPL-2.0, with the orthography rules of Plover                                      |
 
 The repository as a whole is under the GPL, version 2 only, in [LICENSE](LICENSE). Files not derived from the projects
 above, such as the scripts, the tests and `flake.nix`, are
