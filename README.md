@@ -38,9 +38,6 @@ A profile then picks a system by name:
 system = "qlover-defaults/lapwing" # or "lapwing" if no other plugin has one
 ```
 
-Some systems have other keys on the keyboard than qlover makes of them. [keyboard.toml](keyboard.toml) has their keymaps,
-to copy into `config.toml`.
-
 With Nix, the flake of qlover has packages with these systems. See its
 [docs/nix.md](https://github.com/toyboot4e/qlover/blob/main/docs/nix.md) to install them.
 

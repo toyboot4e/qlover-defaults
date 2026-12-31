@@ -88,6 +88,9 @@ def system_toml(name, module):
         lines.append(f"suffix_keys = {array(module.SUFFIX_KEYS)}")
     lines += ["", "[keymaps.plover_hid]"]
     lines += [f"{table_key(k)} = {array(v)}" for k, v in systems.hid_keymap(name, module).items()]
+    if changes := systems.keyboard_changes(name, module):
+        lines += ["", "[keymaps.keyboard]"]
+        lines += [f"{table_key(k)} = {array(v)}" for k, v in changes.items()]
     if spelling := orthography(name, module):
         lines += ["", spelling]
     dictionaries = list(system.dictionaries)
@@ -100,24 +103,8 @@ def system_toml(name, module):
     return "\n".join(lines) + "\n"
 
 
-def keyboard_toml():
-    lines = [
-        "#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/config.json",
-        "# Keymaps of the keyboard as in the Plover plugins, where they differ from what qlover makes of the system files,",
-        "# which have no keymap of the keyboard. Copy those of a system into `config.toml`.",
-        "#",
-        "# Written by `scripts/write_systems.py`.",
-    ]
-    for name in SYSTEMS:
-        if changes := systems.keyboard_changes(name, systems.load(name)):
-            lines += ["", f"[keymap.{name}.keyboard]"]
-            lines += [f"{table_key(k)} = {array(v)}" for k, v in changes.items()]
-    return "\n".join(lines) + "\n"
-
-
 if __name__ == "__main__":
     files = [(system_file(name), system_toml(name, systems.load(name))) for name in SYSTEMS]
-    files.append((ROOT / "keyboard.toml", keyboard_toml()))
     for path, text in files:
         if sys.argv[1:] == ["--check"]:
             current = tomllib.loads(path.read_text(encoding="utf-8"))

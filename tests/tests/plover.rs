@@ -22,7 +22,6 @@ use qlover::{
     model::{
         dictionary::{Dictionaries, Outline, Output, PLOVER_ENGLISH_DIGITS, StenoDictionary},
         formatting::OutputCommand,
-        keymap::Keymap,
         keys::{StenoKeyboardLayout, Stroke},
         systems::{StenoSystem, data::DataSystem},
     },
@@ -167,18 +166,9 @@ fn check_entries(
     }
 }
 
-/// Checks that the keys of the keyboard, with the changes of `keyboard.toml`, are those of the
-/// plugin.
+/// Checks that the keys of the keyboard are those of the plugin.
 fn check_keyboard(name: &str, system: &DataSystem, plover: &Value) {
-    let text = fs::read_to_string(root().join("keyboard.toml")).unwrap();
-    let changes: toml::Value = toml::from_str(&text).unwrap();
-    let changes = changes["keymap"].get(name).map(|keymap| {
-        let keymap = keymap["keyboard"].clone();
-        keymap.try_into::<Keymap>().unwrap()
-    });
-    let mut keys = system.system_keys(Machine::Keyboard);
-    keys.remap(&changes.unwrap_or_default(), system.keyboard())
-        .unwrap();
+    let keys = system.system_keys(Machine::Keyboard);
     let mut ours = BTreeMap::<String, BTreeSet<String>>::new();
     for bit in 0..64 {
         if let (Some(key), Some(device_key)) = (keys.get(bit), Machine::Keyboard.key_name(bit)) {

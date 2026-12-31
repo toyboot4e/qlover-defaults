@@ -28,3 +28,6 @@ system = "regenpfeifer"
 
 [profiles.vipe]
 system = "vipe"
+
+[profiles.harri-numbers]
+dictionaries = ["plugin:harri-numbers", "system:plover:plover/assets/main.json"]

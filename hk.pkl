@@ -4,13 +4,13 @@ import "hk:/Builtins.pkl"
 steps {
     // Formats as `treefmt.toml` tells. It has no check, as treefmt cannot check without formatting.
     ["treefmt"] {
-        glob = List("**/*.rs", "**/*.nix", "**/*.md", "treefmt.toml", "tombi.toml", "plugin.toml", "*/system.toml", "keyboard.toml", "tests/doctor.toml")
+        glob = List("**/*.rs", "**/*.nix", "**/*.md", "treefmt.toml", "tombi.toml", "plugin.toml", "*/system.toml", "tests/doctor.toml")
         fix = "treefmt --quiet {{files}}"
         exclusive = true
     }
     // Checks the files against the schemas that they name, or only warns if it cannot fetch them.
     ["tombi"] {
-        glob = List("plugin.toml", "*/system.toml", "keyboard.toml", "tests/doctor.toml")
+        glob = List("plugin.toml", "*/system.toml", "tests/doctor.toml")
         check = "tombi lint {{files}}"
     }
     ["rumdl"] = Builtins.rumdl

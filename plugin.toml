@@ -14,6 +14,9 @@ polish-pss = "polish-pss/system.toml"
 regenpfeifer = "regenpfeifer/system.toml"
 vipe = "vipe/system.toml"
 
+[dictionaries]
+harri-numbers = "harri-numbers/harri-numbers.json"
+
 [sources.plover]
 git = "https://github.com/openstenoproject/plover"
 rev = "05bc415a65292b3d85f9f695caf724ac215c759d"
