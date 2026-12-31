@@ -1,0 +1,42 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/config.json
+# Keymaps of the keyboard as in the Plover plugins, where they differ from what qlover makes of the system files,
+# which have no keymap of the keyboard. Copy those of a system into `config.toml`.
+#
+# Written by `scripts/write_systems.py`.
+
+[keymap.palantype.keyboard]
+P- = ["2"]
+"+-" = ["m", "z", "x", "c"]
+M- = ["3"]
+N- = ["4"]
+O- = ["g"]
+E- = ["v"]
+-A = ["h"]
+-U = ["n"]
+I = ["b"]
+"-^" = [",", ".", "/"]
+-N = ["8"]
+-C = ["j"]
+-M = ["9"]
+-R = ["k"]
+-P = ["0"]
+"-+" = ["l"]
+-S = [";"]
+
+[keymap.polish-pss.keyboard]
+X- = ["q"]
+F- = ["a"]
+Z- = ["w"]
+S- = ["s"]
+K- = ["e"]
+T- = ["d"]
+P- = ["r"]
+W- = ["f"]
+L- = ["t"]
+R- = ["g"]
+J- = ["c"]
+E- = ["v"]
+I- = ["b"]
+"#" = ["y"]
+"*" = ["h"]
+-U = [","]

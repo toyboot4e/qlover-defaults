@@ -16,3 +16,15 @@ system = "mejiro-jis"
 
 [profiles.mejiro-kana]
 system = "mejiro-kana"
+
+[profiles.palantype]
+system = "palantype"
+
+[profiles.polish-pss]
+system = "polish-pss"
+
+[profiles.regenpfeifer]
+system = "regenpfeifer"
+
+[profiles.vipe]
+system = "vipe"
