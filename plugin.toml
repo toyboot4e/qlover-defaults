@@ -10,6 +10,17 @@ mejiro = "mejiro/system.toml"
 mejiro-jis = "mejiro/jis.toml"
 mejiro-kana = "mejiro/kana.toml"
 polish-pss = "polish-pss/system.toml"
+maajik = "maajik/system.toml"
+michela = "michela/system.toml"
+midi4text = "midi4text/system.toml"
+palantype = "palantype/system.toml"
+palantype-german = "palantype-german/system.toml"
+phenrsteno = "phenrsteno/system.toml"
+regenpfeifer = "regenpfeifer/system.toml"
+russian-trillo = "russian-trillo/system.toml"
+spanish-eo = "spanish-eo/system.toml"
+stenobee = "stenobee/system.toml"
+vipe = "vipe/system.toml"
 
 [dictionaries]
 harri-numbers = "harri-numbers/harri-numbers.json"
@@ -25,3 +36,69 @@ rev = "ba917719aedd6c781794251a7ae555addd434b48"  # 1.5.0
 [sources.pinchord]
 git = "https://grahp.dev/pinchord.git"
 rev = "1d88b014769fe66644776a878e87be45f5a8a8df"  # Beta 31
+
+[sources.maajik]
+git = "https://github.com/sammdot/plover-maajik"
+rev = "1f6e3dafdbb4092d28bc21af3d4ee620d9ee4539"
+optional = true
+description = "MaaJik, for Cantonese"
+
+[sources.michela]
+git = "https://github.com/benoit-pierre/plover_michela"
+rev = "9673c4a72346e5dae72c24908629b4a2eabc90a9"
+optional = true
+description = "Michela, for Italian"
+
+[sources.midi4text]
+git = "https://github.com/nsmarkop/plover_midi4text"
+rev = "93be4da2f1da9b0caa0957100049371b807fa085"
+optional = true
+description = "Midi4Text, for English"
+
+[sources.palantype]
+git = "https://github.com/morinted/plover_palantype"
+rev = "52b1fee7da67a804829bad0e6ab1613da2b1d40f"
+optional = true
+description = "Palantype, for English"
+
+[sources.palantype-german]
+git = "https://github.com/percidae/plover_palantype"
+rev = "cda6e5fac4ed64413d6e646a8d3a7873023257bd"
+optional = true
+description = "Palantype, for German"
+
+[sources.phenrsteno]
+git = "https://github.com/contrum/plover-phenrsteno"
+rev = "9019cbc7276a79ae8e6634f81b6610ca39655903"
+optional = true
+description = "Phenrsteno, for English"
+
+[sources.regenpfeifer]
+git = "https://github.com/mkrnr/plover_regenpfeifer"
+rev = "60ba514de755b5ac25ff453bc8830130d7280d90"
+optional = true
+description = "Regenpfeifer, for German"
+
+[sources.russian-trillo]
+git = "https://github.com/morinted/plover_russian_trillo"
+rev = "6c4cd446f038dd49dc89d937f0b102e338d919db"
+optional = true
+description = "Trillo, for Russian"
+
+[sources.spanish-eo]
+git = "https://github.com/roskoff/plover_spanish_system_eo_variant"
+rev = "933810665d72f3947776682a674cc5b43e1b3057"
+optional = true
+description = "EO variant, for Spanish"
+
+[sources.stenobee]
+git = "https://github.com/Tink-Bell/StenoBee"
+rev = "7e2db4dd1ba16e4c38a1beb6e41beaa188fa5bbe"
+optional = true
+description = "StenoBee, for English"
+
+[sources.vipe]
+git = "https://github.com/nikolasnjerve/Plover__Vipe"
+rev = "7ae7f02b0788390627ae462b929d0d8f9e5cf92f"
+optional = true
+description = "Vipe, for Norwegian"

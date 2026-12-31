@@ -1,0 +1,143 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "Michela"
+version = "2.0.0"
+
+keys = "F- S- C- Z- P- N- R- X- I- U- -u -i -e -a -n -p -z -c -s -f"
+implicit_hyphen_keys = "F- S- C- Z- P- N- R- X- I- U- -u -i -e -a -n -p -z -c -s -f"
+undo_stroke = "U"
+
+[keymaps.plover_hid]
+F- = ["S1-"]
+S- = ["S2-"]
+C- = ["K-"]
+Z- = ["T-"]
+P- = ["W-"]
+N- = ["P-"]
+R- = ["R-"]
+X- = ["H-"]
+I- = ["A-"]
+U- = ["O-"]
+-u = ["-E"]
+-i = ["-U"]
+-e = ["-F"]
+-a = ["-R"]
+-n = ["-P"]
+-p = ["-B"]
+-z = ["-L"]
+-c = ["-G"]
+-s = ["-S"]
+-f = ["-T"]
+
+[orthography]
+rules = [
+  ['^(.*[aeiou])r?re \^ cel([aeio])$', '${1}rcel${2}'],
+  ['^(.*[aeiou])t[oe] \^ cel([aeio])$', '${1}tecel${2}'],
+  ['^(.*)o \^ cel([aeio])$', '${1}acel${2}'],
+  ['^(.*)[oe] \^ cel([aeio])$', '${1}icel${2}'],
+  ['^(.*[aeiou])r?re \^ cene$', '${1}rcene'],
+  ['^(.*)t[oe] \^ cene$', '${1}tecene'],
+  ['^(.*)o \^ cene$', '${1}acene'],
+  ['^(.*)o \^ cene$', '${1}icene'],
+  ['^(.*[aeiou])r?re \^ ci$', '${1}rci'],
+  ['^(.*). \^ esco$', '${1}esco'],
+  ['^(.*). \^ eschi$', '${1}eschi'],
+  ['^(.*[aeiou])tré \^ esim([oi])$', '${1}treesim${2}'],
+  ['^(.*[aeiou])co \^ esim([oi])$', '${1}chesim${2}'],
+  ['^(.*). \^ esim([oi])$', '${1}esim${2}'],
+  ['^(.*). \^ ism([oi])$', '${1}ism${2}'],
+  ['^(.*). \^ ist([aei])$', '${1}ist${2}'],
+  ['^(.*). \^ ità$', '${1}ità'],
+  ['^(.*)io \^ ietà$', '${1}ietà'],
+  ['^(.*)o \^ ietà$', '${1}ietà'],
+  ['^(.*[aeiou])r?re \^ gli$', '${1}rgli'],
+  ['^(.*[aeiou])r?re \^ gliel([aeio])$', '${1}rgliel${2}'],
+  ['^(.*)t[oe] \^ gliel([aeio])e$', '${1}tegliel${2}'],
+  ['^(.*)o \^ gliel([aeio])$', '${1}agliel${2}'],
+  ['^(.*)o \^ gliel([aeio])$', '${1}igliel${2}'],
+  ['^(.*[aeiou])r?re \^ gliene$', '${1}rgliene'],
+  ['^(.*)t[oe] \^ gliene$', '${1}tegliene'],
+  ['^(.*)o \^ gliene$', '${1}agliene'],
+  ['^(.*)o \^ gliene$', '${1}igliene'],
+  ['^(.*[aeiou])cco \^ issim([aeio])$', '${1}cchissim${2}'],
+  ['^(.*). \^ issim([aeio])$', '${1}issim${2}'],
+  ['^(.*[aeiou])r?re \^ l([aeio])$', '${1}rl${2}'],
+  ['^(.*[aeiou])r?re \^ mel([aeio])$', '${1}rmel${2}'],
+  ['^(.*)t[oe] \^ mel([aeio])$', '${1}temel${2}'],
+  ['^(.*)o \^ mel([aeio])$', '${1}amel${2}'],
+  ['^(.*)o \^ mel([aeio])$', '${1}imel${2}'],
+  ['^(.*[aeiou])r?re \^ mene$', '${1}rmene'],
+  ['^(.*)t[oe] \^ mene$', '${1}temene'],
+  ['^(.*)o \^ mene$', '${1}amene'],
+  ['^(.*)o \^ mene$', '${1}imene'],
+  ['^(.*[aeiou])le \^ mente$', '${1}lmente'],
+  ['^(.*[aeiou])re \^ mente$', '${1}rmente'],
+  ['^(.*[aeiou])ro \^ mente$', '${1}ramente'],
+  ['^(.*[aeiou])tto \^ mente$', '${1}tamente'],
+  ['^(.*[aeiou])sso \^ mente$', '${1}ssamente'],
+  ['^(.*[aeiou])vo \^ mente$', '${1}vamente'],
+  ['^(.*[aeiou])nto \^ mente$', '${1}ntamente'],
+  ['^(.*[aeiou])r?re \^ mi$', '${1}rmi'],
+  ['^(.*[aeiou])r?re \^ ne$', '${1}rne'],
+  ['^(.*[aeiou])r?re \^ sel([aeio])$', '${1}rsel${2}'],
+  ['^(.*[aeiou])r?re \^ si$', '${1}rsi'],
+  ['^(.*[aeiou])t[oe] \^ teci$', '${1}teci'],
+  ['^(.*)o \^ teci$', '${1}ateci'],
+  ['^(.*)o \^ teci$', '${1}eteci'],
+  ['^(.*[aeiou])t[oe] \^ tegli$', '${1}tegli'],
+  ['^(.*)o \^ tegli$', '${1}ategli'],
+  ['^(.*)o \^ tegli$', '${1}etegli'],
+  ['^(.*[aeiou])r?re \^ tel([aeio])$', '${1}rtel${2}'],
+  ['^(.*)o \^ tel([aeio])$', '${1}atel${2}'],
+  ['^(.*)o \^ tel([aeio])$', '${1}etel${2}'],
+  ['^(.*)o \^ tel([aeio])$', '${1}itel${2}'],
+  ['^(.*[aeiou])t[oe] \^ temi$', '${1}temi'],
+  ['^(.*)o \^ temi$', '${1}atemi'],
+  ['^(.*)o \^ temi$', '${1}etemi'],
+  ['^(.*)o \^ temi$', '${1}itemi'],
+  ['^(.*[aeiou])t[oe] \^ tene$', '${1}tene'],
+  ['^(.*)o \^ tene$', '${1}atene'],
+  ['^(.*)o \^ tene$', '${1}etene'],
+  ['^(.*)o \^ tene$', '${1}itene'],
+  ['^(.*[aeiou])t[oe] \^ tevi$', '${1}tevi'],
+  ['^(.*)o \^ tevi$', '${1}atevi'],
+  ['^(.*)o \^ tevi$', '${1}etevi'],
+  ['^(.*)o \^ tevi$', '${1}itevi'],
+  ['^(.*[aeiou])r?re \^ ti$', '${1}rti'],
+  ['^(.*[aeiou])r?re \^ vel([aeio])$', '${1}rvel${2}'],
+  ['^(.*[aeiou])t[oe] \^ vel([aeio])$', '${1}tevel${2}'],
+  ['^(.*[aeiou])r?re \^ vene$', '${1}rvene'],
+  ['^(.*[aeiou])t[oe] \^ vene$', '${1}tevene'],
+  ['^(.*[aeiou])r?re \^ vi$', '${1}rvi'],
+  ['^(.*[aeiou])zzo \^ zat([aeio])$', '${1}zzat${2}'],
+  ['^(.*[n])zo \^ zat([aeio])$', '${1}zat${2}'],
+  ['^(.*). \^ zat([aeio])$', '${1}izzat${2}'],
+  ['^(.*[aeiou])ch?[aeio] \^ a$', '${1}ca'],
+  ['^(.*[aeiou])cch?[aeio] \^ a$', '${1}cca'],
+  ['^(.*[aeiou])ch?[aeio] \^ e$', '${1}che'],
+  ['^(.*[aeiou])cch?[aeio] \^ e$', '${1}cche'],
+  ['^(.*[aeiou])ch?[aeio] \^ i$', '${1}chi'],
+  ['^(.*[aeiou])cch?[aeio] \^ i$', '${1}cchi'],
+  ['^(.*[aeiou])ch?[aeio] \^ o$', '${1}co'],
+  ['^(.*[aeiou])cch?[aeio] \^ o$', '${1}cco'],
+  ['^(.*[aeiou])gh?[aeio] \^ a$', '${1}ga'],
+  ['^(.*[aeiou])gg[aeio] \^ a$', '${1}gga'],
+  ['^(.*[aeiou])gh?[aeio] \^ e$', '${1}ghe'],
+  ['^(.*[aeiou])gg[aeio] \^ e$', '${1}gge'],
+  ['^(.*[aeiou])gh?[aeio] \^ i$', '${1}ghi'],
+  ['^(.*[aeiou])gg[aeio] \^ i$', '${1}ggi'],
+  ['^(.*[aeiou])gh?[aeio] \^ o$', '${1}go'],
+  ['^(.*[aeiou])gg[aeio] \^ o$', '${1}ggo'],
+  ['^(.*). \^ ([aeio])$', '${1}${2}'],
+]
+word_list = "italian_words.txt"
+
+[dictionaries]
+default = [
+  "michela:plover_michela/assets/michela_punteggiaturacomandi.json",
+  "michela:plover_michela/assets/michela_numeri.json",
+  "michela:plover_michela/assets/michela_sillabico.json",
+  "michela:plover_michela/assets/michela_principale.json",
+]

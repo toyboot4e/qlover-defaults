@@ -1,0 +1,74 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "Spanish System (eo variant)"
+version = "0.3.0"
+
+keys = "# S- T- K- P- W- H- R- A- O- * -E -U -F -R -P -B -L -G -T -S -D -Z"
+implicit_hyphen_keys = "A- O- * -E -U"
+undo_stroke = "*"
+suffix_keys = ["-Z", "-D", "-S", "-G"]
+
+[keymaps.plover_hid]
+"#" = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#A", "#B", "#C"]
+S- = ["S1-", "S2-"]
+T- = ["T-"]
+K- = ["K-"]
+P- = ["P-"]
+W- = ["W-"]
+H- = ["H-"]
+R- = ["R-"]
+A- = ["A-"]
+O- = ["O-"]
+"*" = ["*1", "*2", "*3", "*4"]
+-E = ["-E"]
+-U = ["-U"]
+-F = ["-F"]
+-R = ["-R"]
+-P = ["-P"]
+-B = ["-B"]
+-L = ["-L"]
+-G = ["-G"]
+-T = ["-T"]
+-S = ["-S"]
+-D = ["-D"]
+-Z = ["-Z"]
+
+[orthography]
+rules = [
+  ['^(.*)í \^ s$', '${1}íes'],
+  ['^(.*)ú \^ s$', '${1}úes'],
+  ['^(.*(?:d|j|l|n|r)) \^ s$', '${1}es'],
+  ['^(.*)z \^ s$', '${1}ces'],
+  ['^(.*)ás \^ s$', '${1}ases'],
+  ['^(.*)és \^ s$', '${1}eses'],
+  ['^(.*)ís \^ s$', '${1}ises'],
+  ['^(.*)ós \^ s$', '${1}oses'],
+  ['^(.*)ús \^ s$', '${1}uses'],
+  ['^(.*)(a|e|i|o|u)(?:a|e|i|o|u)r \^ ido$', '${1}${2}ído'],
+  ['^(.*)(a|e|i|o|u)(?:a|e|i|o|u)r \^ ida$', '${1}${2}ída'],
+  ['^(.*)(a|e|i|o|u)(?:á|é|í|ó|ú)r \^ ido$', '${1}${2}ído'],
+  ['^(.*)(a|e|i|o|u)(?:á|é|í|ó|ú)r \^ ida$', '${1}${2}ída'],
+  ['^(.*)ar \^ ado$', '${1}ado'],
+  ['^(.*)ar \^ ada$', '${1}ada'],
+  ['^(.*)(?:e|i)r \^ ido$', '${1}ido'],
+  ['^(.*)(?:e|i)r \^ ida$', '${1}ida'],
+  ['^(.*)(?:e)([bcdfghjklmnñpqrstvwxyz])?(s)?(ñir) \^ nd$', '${1}i${2}${3}ñendo'],
+  ['^(.*)(ñ|ll)ir \^ nd$', '${1}${2}endo'],
+  ['^(.*)(?:e)(ir|ír) \^ nd$', '${1}iendo'],
+  ['^(.*)(?:e)([bcdfghjklmnñpqrstvwxyz])?(s)?([bcdfghjklmnpqrstvwxyz])?(l|r)?(ir|ír) \^ nd$', '${1}i${2}${3}${4}${5}iendo'],
+  ['^(.*)(?:e)([bcdfghjklmnñpqrstvwxyz])?(s)?(guir) \^ nd$', '${1}iguiendo'],
+  ['^(.*)(?:o)([bcdfghjklmnñpqrstvwxyz])?(s)?([bcdfghjklmnñpqrstvwxyz])?(l|r)?(er|ér|ir|ír) \^ nd$', '${1}u${2}${3}${4}${5}iendo'],
+  ['^(.*)([aeiouáéíóú])(er|ér|ir|ír) \^ nd$', '${1}${2}yendo'],
+  ['^(ir) \^ nd$', 'yendo'],
+  ['^(.*)ar \^ nd$', '${1}ando'],
+  ['^(.*)(er|ir) \^ nd$', '${1}iendo'],
+]
+
+[dictionaries]
+default = [
+  "spanish-eo:plover_spanish_system_eo_variant/dictionaries/spanish_eo_10_articles.json",
+  "spanish-eo:plover_spanish_system_eo_variant/dictionaries/spanish_eo_20_main.json",
+  "builtin:numbers",
+]

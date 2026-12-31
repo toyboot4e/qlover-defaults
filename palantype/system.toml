@@ -1,0 +1,167 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "Possum Palantype"
+version = "0.7.0"
+
+keys = "S- C- P- T- H- +- M- F- R- N- L- Y- O- E- -A -U I -^ -N -L -C -M -F -R -P -T -+ -S -H"
+implicit_hyphen_keys = "O- E- -A -U I"
+undo_stroke = "ULFTS"
+suffix_keys = ["-S"]
+
+[keymaps.plover_hid]
+S- = ["S2-"]
+C- = ["S1-"]
+P- = ["#3"]
+T- = ["T-"]
+H- = ["K-"]
+"+-" = ["#4"]
+M- = ["A-"]
+F- = ["P-"]
+R- = ["W-"]
+N- = ["#5"]
+L- = ["H-"]
+Y- = ["R-"]
+O- = ["O-"]
+E- = ["*2"]
+-A = ["-E"]
+-U = ["#C"]
+I = ["*1"]
+"-^" = ["-B", "-D"]
+-N = ["-R"]
+-L = ["-F"]
+-C = ["#8"]
+-M = ["-U"]
+-F = ["-P"]
+-R = ["#9"]
+-P = ["-G"]
+-T = ["-L"]
+"-+" = ["#A"]
+-S = ["#B"]
+-H = ["-T"]
+
+[keymaps.keyboard]
+P- = ["2"]
+"+-" = ["m", "z", "x", "c"]
+M- = ["3"]
+N- = ["4"]
+O- = ["g"]
+E- = ["v"]
+-A = ["h"]
+-U = ["n"]
+I = ["b"]
+"-^" = [",", ".", "/"]
+-N = ["8"]
+-C = ["j"]
+-M = ["9"]
+-R = ["k"]
+-P = ["0"]
+"-+" = ["l"]
+-S = [";"]
+
+[orthography]
+# Patterns over `<word> ^ <suffix>` and their replacements, tried in order, as in Plover. Plover writes the soft
+# `ch` rule with a lookbehind, `(?<![gin]a)r`, which the `regex` crate lacks, so it is spelled out without one.
+rules = [
+  # == +ly ==
+  # artistic + ly = artistically
+  ['^(.*[aeiou]c) \^ ly$', '${1}ally'],
+  # humble + ly = humbly (*humblely)
+  # questionable +ly = questionably
+  # triple +ly = triply
+  ['^(.+[aeioubmnp])le \^ ly$', '${1}ly'],
+  # == +ry ==
+  # statute + ry = statutory
+  ['^(.*t)e \^ (ry|ary)$', '${1}ory'],
+  # confirm +tory = confirmatory (*confirmtory)
+  ['^(.+)m \^ tor(y|ily)$', '${1}mator${2}'],
+  # supervise +ary = supervisory (*supervisary)
+  ['^(.+)se \^ ar(y|ies)$', '${1}sor${2}'],
+  # == t +cy ==
+  # frequent + cy = frequency (tcy/tecy removal)
+  ['^(.*[naeiou])te? \^ cy$', '${1}cy'],
+  # == +s ==
+  # establish + s = establishes (sibilant pluralization)
+  ['^(.*(?:s|sh|x|z|zh)) \^ s$', '${1}es'],
+  # speech + s = speeches (soft ch pluralization)
+  ['^((?:.*(?:oa|ea|i|ee|oo|au|ou|l|n|t)|(?:.*[^a])?r|(?:.*[^gin])?ar)ch) \^ s$', '${1}es'],
+  # cherry + s = cherries (consonant + y pluralization)
+  ['^(.+[bcdfghjklmnpqrstvwxz])y \^ s$', '${1}ies'],
+  # == y ==
+  # die+ing = dying
+  ['^(.+)ie \^ ing$', '${1}ying'],
+  # metallurgy + ist = metallurgist
+  ['^(.+[cdfghlmnpr])y \^ ist$', '${1}ist'],
+  # beauty + ful = beautiful (y -> i)
+  ['^(.+[bcdfghjklmnpqrstvwxz])y \^ ([a-hj-xz].*)$', '${1}i${2}'],
+  # == +en ==
+  # write + en = written
+  ['^(.+)te \^ en$', '${1}tten'],
+  # Minessota +en = Minessotan (*Minessotaen)
+  ['^(.+[ae]) \^ e(n|ns)$', '${1}${2}'],
+  # == +ial ==
+  # ceremony +ial = ceremonial (*ceremonyial)
+  ['^(.+)y \^ (ial|ially)$', '${1}${2}'],
+  # == +if ==
+  # spaghetti +ification = spaghettification (*spaghettiification)
+  # pretty +ify = prettify (*prettyify)
+  ['^(.+i) \^ if(y|ying|ied|ies|ication|ications)$', '${1}f${2}'],
+  ['^(.*[^aeiou])y \^ if(y|ying|ied|ies|ication|ications)$', '${1}if${2}'],
+  # == +ical ==
+  # fantastic +ical = fantastical (*fantasticcal)
+  ['^(.+)ic \^ (ical|ically)$', '${1}${2}'],
+  # epistomology +ical = epistomological
+  ['^(.+)ology \^ ic(al|ally)$', '${1}ologic${2}'],
+  # oratory +ical = oratorical (*oratoryical)
+  ['^(.*)ry \^ ica(l|lly|lity)$', '${1}rica${2}'],
+  # == +ist ==
+  # radical +ist = radicalist (*radicallist)
+  ['^(.*[l]) \^ is(t|ts)$', '${1}is${2}'],
+  # == +ity ==
+  # complementary +ity = complementarity (*complementaryity)
+  ['^(.*)ry \^ ity$', '${1}rity'],
+  # disproportional +ity = disproportionality (*disproportionallity)
+  ['^(.*)l \^ ity$', '${1}lity'],
+  # == +ive, +tive ==
+  # perform +tive = performative (*performtive)
+  ['^(.+)rm \^ tiv(e|ity|ities)$', '${1}rmativ${2}'],
+  # restore +tive = restorative
+  ['^(.+)e \^ tiv(e|ity|ities)$', '${1}ativ${2}'],
+  # == +ize ==
+  # token +ize = tokenize (*tokennize)
+  # token +ise = tokenise (*tokennise)
+  ['^(.+)y \^ iz(e|es|ing|ed|er|ers|ation|ations|able|ability)$', '${1}iz${2}'],
+  ['^(.+)y \^ is(e|es|ing|ed|er|ers|ation|ations|able|ability)$', '${1}is${2}'],
+  # conditional +ize = conditionalize (*conditionallize)
+  ['^(.+)al \^ iz(e|ed|es|ing|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}aliz${2}'],
+  ['^(.+)al \^ is(e|ed|es|ing|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}alis${2}'],
+  # spectacular +ization = spectacularization (*spectacularrization)
+  ['^(.+)ar \^ iz(e|ed|es|ing|er|ers|ation|ations|m|ms)$', '${1}ariz${2}'],
+  ['^(.+)ar \^ is(e|ed|es|ing|er|ers|ation|ations|m|ms)$', '${1}aris${2}'],
+  # category +ize/+ise = categorize/categorise (*categoryize/*categoryise)
+  # custom +izable/+isable = customizable/customisable (*custommizable/*custommisable)
+  # fantasy +ize = fantasize (*fantasyize)
+  ['^(.*[lmnty]) \^ iz(e|es|ing|ed|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}iz${2}'],
+  ['^(.*[lmnty]) \^ is(e|es|ing|ed|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}is${2}'],
+  # == +olog ==
+  # criminal + ology = criminology
+  # criminal + ologist = criminalogist (*criminallologist)
+  ['^(.+)al \^ olog(y|ist|ists|ical|ically)$', '${1}olog${2}'],
+  # == +ish ==
+  # similar +ish = similarish (*similarrish)
+  ['^(.+)(ar|er|or) \^ ish$', '${1}${2}ish'],
+  # free + ed = freed
+  ['^(.+e)e \^ (e.+)$', '${1}${2}'],
+  # narrate + ing = narrating (silent e)
+  ['^(.+[bcdfghjklmnpqrstuvwxz])e \^ ([aeiouy].*)$', '${1}${2}'],
+  # == misc ==
+  # defer + ed = deferred (consonant doubling)   XXX monitor(stress not on last syllable)
+  ['^(.*(?:[bcdfghjklmnprstvwxyz]|qu)[aeiou])([bcdfgklmnprtvz]) \^ ([aeiouy].*)$', '${1}${2}${2}${3}'],
+]
+aliases = { able = "ible", ability = "ibility" }
+
+[dictionaries]
+default = [
+  "palantype:plover_palantype/dictionaries/palan_sample.json",
+]

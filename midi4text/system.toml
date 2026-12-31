@@ -1,0 +1,38 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "Midi4Text"
+version = "0.0.5"
+
+keys = "F- S- C- Z- P- N- R- X- I- U- -u -i -e -a -n -p -z -c -s -f"
+implicit_hyphen_keys = "F- S- C- Z- P- N- R- X- I- U- -u -i -e -a -n -p -z -c -s -f"
+undo_stroke = "U-"
+
+[keymaps.plover_hid]
+F- = ["S1-"]
+S- = ["S2-"]
+C- = ["K-"]
+Z- = ["T-"]
+P- = ["W-"]
+N- = ["P-"]
+R- = ["R-"]
+X- = ["H-"]
+I- = ["A-"]
+U- = ["O-"]
+-u = ["-E"]
+-i = ["-U"]
+-e = ["-F"]
+-a = ["-R"]
+-n = ["-P"]
+-p = ["-B"]
+-z = ["-L"]
+-c = ["-G"]
+-s = ["-S"]
+-f = ["-T"]
+
+[dictionaries]
+default = [
+  "midi4text:plover_midi4text/dictionaries/midi4text_briefs.json",
+  "midi4text:plover_midi4text/dictionaries/midi4text_main.json",
+]

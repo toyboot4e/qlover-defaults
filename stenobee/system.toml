@@ -1,0 +1,59 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "StenoBee"
+version = "0.8.24"
+
+keys = "^- X- K- P- M- S- H- L- T- J- Q- C- N- R- D- G- F- V- B- Z- -O -A -* -E -I"
+undo_stroke = "-*"
+
+[keymaps.plover_hid]
+"^-" = ["#6"]
+X- = ["X1"]
+K- = ["-B"]
+P- = ["-T"]
+M- = ["-U"]
+S- = ["K-"]
+H- = ["*4"]
+L- = ["-G"]
+T- = ["*1"]
+J- = ["-R"]
+Q- = ["S1-"]
+C- = ["A-"]
+N- = ["-E"]
+R- = ["H-"]
+D- = ["W-"]
+G- = ["*2"]
+F- = ["R-"]
+V- = ["O-"]
+B- = ["X2"]
+Z- = ["X3"]
+-O = ["-L"]
+-A = ["S2-"]
+"-*" = ["-F"]
+-E = ["P-"]
+-I = ["-P"]
+
+[keymaps.keyboard]
+X- = ["x"]
+B- = ["b"]
+Z- = ["z"]
+
+[dictionaries]
+default = [
+  "stenobee:stenobee/assets/StenoBee-Core.json",
+  "stenobee:stenobee/assets/StenoBee-Common.json",
+  "stenobee:stenobee/assets/StenoBee-Proper-Nouns.json",
+  "stenobee:stenobee/assets/StenoBee-Alt_Ergo_Numbers.json",
+  "stenobee:stenobee/assets/StenoBee-Symbols&Spelling.json",
+  "stenobee:stenobee/assets/StenoBee-Modifiers.json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Mathematics-[MSHTC].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Pokemon-[KPMN].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Emoji-[MJ].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Minecraft-[MTCNRF].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Mineral-[MLNR].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Chemistry-[MSHTCR].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-Music&Instruments-[MSTCNRD].json",
+  "stenobee:stenobee/assets/StenoBeeNiche-ModeSetSpace-[PMSTCD].json",
+]

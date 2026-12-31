@@ -11,6 +11,23 @@ its tables. `plugin.toml` lists them, and the projects that qlover fetches the o
 | [mejiro](mejiro)                         | Mejiro, for Japanese                            | GPL-3.0-or-later                                                                   |
 | [polish-pss](polish-pss)                 | PSS, for Polish                                 | GPL-3.0                                                                            |
 
+Qlover downloads the dictionaries of these only when asked to, in the tab of the plugins or with
+`qlover plugin fetch qlover-defaults <folder>`:
+
+| Folder                               | System                            | License            |
+|--------------------------------------|-----------------------------------|--------------------|
+| [maajik](maajik)                     | MaaJik, for Cantonese             | MIT                |
+| [michela](michela)                   | Michela, for Italian              | GPL-2.0-or-later   |
+| [midi4text](midi4text)               | Midi4Text, for English            | GPL-3.0-or-later   |
+| [palantype](palantype)               | Palantype, for English            | GPL-2.0-or-later   |
+| [palantype-german](palantype-german) | Palantype by percidae, for German | GPL-2.0-or-later   |
+| [phenrsteno](phenrsteno)             | Phenrsteno, for English           | GPL-2.0            |
+| [regenpfeifer](regenpfeifer)         | Regenpfeifer, for German          | GPL-3.0-or-later   |
+| [russian-trillo](russian-trillo)     | Russian Trillo                    | GPL-2.0-or-later   |
+| [spanish-eo](spanish-eo)             | Spanish, EO variant               | GPL-2.0-or-later   |
+| [stenobee](stenobee)                 | StenoBee, for English             | none in the plugin |
+| [vipe](vipe)                         | Vipe, for Norwegian               | GPL-3.0-or-later   |
+
 [harri-numbers](harri-numbers) is a dictionary of numbers for English Stenotype and Lapwing, after Harri_numbers, which has
 no license.
 

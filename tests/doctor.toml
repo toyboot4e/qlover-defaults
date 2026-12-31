@@ -22,3 +22,36 @@ system = "polish-pss"
 
 [profiles.harri-numbers]
 dictionaries = ["plugin:harri-numbers", "system:plover:plover/assets/main.json"]
+
+[profiles.maajik]
+system = "maajik"
+
+[profiles.michela]
+system = "michela"
+
+[profiles.midi4text]
+system = "midi4text"
+
+[profiles.palantype]
+system = "palantype"
+
+[profiles.palantype-german]
+system = "palantype-german"
+
+[profiles.phenrsteno]
+system = "phenrsteno"
+
+[profiles.regenpfeifer]
+system = "regenpfeifer"
+
+[profiles.russian-trillo]
+system = "russian-trillo"
+
+[profiles.spanish-eo]
+system = "spanish-eo"
+
+[profiles.stenobee]
+system = "stenobee"
+
+[profiles.vipe]
+system = "vipe"

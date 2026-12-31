@@ -1,7 +1,7 @@
 //! Compares the systems with their plugins in Plover, which `plover_oracle.py` runs.
 //!
-//! The tests need a Python with `plover_stroke` in `PLOVER_STROKE_PYTHON`, and the sources that
-//! `qlover plugin fetch` gets.
+//! The tests need a Python with `plover_stroke` in `PLOVER_STROKE_PYTHON`, and the sources of
+//! `plugin.toml`, also the optional ones.
 
 use std::{
     cell::RefCell,
@@ -22,7 +22,7 @@ use qlover::{
     model::{
         dictionary::{Dictionaries, Outline, Output, PLOVER_ENGLISH_DIGITS, StenoDictionary},
         formatting::OutputCommand,
-        keys::{StenoKeyboardLayout, Stroke},
+        keys::{LetterWithSide, StenoKeyboardLayout, Stroke},
         systems::{StenoSystem, data::DataSystem},
     },
 };
@@ -31,6 +31,9 @@ use serde_json::{Value, json};
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }
+
+/// Metas and commands that qlover or Plover without other plugins lacks.
+const UNSUPPORTED: &[&str] = &["{:emoji}", "{:endelse:", "{:pluralize}", "{:time:"];
 
 /// Plover with the plugin of a system.
 struct Plover {
@@ -127,13 +130,18 @@ fn bits_of(outline: &Outline, layout: &StenoKeyboardLayout) -> Vec<u64> {
         .collect()
 }
 
-/// Checks that the dictionaries have the entries that Plover reads.
+/// Checks that the dictionaries have the entries that Plover reads, those with digits in
+/// `digits.json` if the digits of the system are not on the keys of English.
+///
+/// Returns the outlines with digits that qlover reads as those of English instead.
 fn check_entries(
     name: &str,
     system: &DataSystem,
     dictionaries: &[(String, StenoDictionary)],
     plover: &Value,
-) {
+) -> Vec<Vec<u64>> {
+    let mut misread = Vec::new();
+    let digits = dictionaries.iter().find(|(file, _)| file == "digits.json");
     for (file, theirs) in plover.as_object().unwrap() {
         let (_, dictionary) = dictionaries.iter().find(|(f, _)| f == file).unwrap();
         let entries = |dictionary: &StenoDictionary| {
@@ -142,13 +150,22 @@ fn check_entries(
             });
             entries.collect::<BTreeMap<_, _>>()
         };
-        let ours = entries(dictionary);
+        let mut ours = entries(dictionary);
         let theirs = theirs.as_array().unwrap().iter().map(|entry| {
             let strokes = entry[0].as_array().unwrap().iter();
             let strokes = strokes.map(|bits| bits.as_u64().unwrap()).collect();
             (strokes, entry[1].as_str().unwrap().to_owned())
         });
         let theirs = theirs.collect::<BTreeMap<Vec<u64>, String>>();
+        if let Some((_, digits)) = digits {
+            let number = number_key(system);
+            let extra = ours.extract_if(.., |strokes, text| {
+                theirs.get(strokes) != Some(text) && strokes.iter().any(|bits| bits & number != 0)
+            });
+            misread.extend(extra.map(|(strokes, _)| strokes));
+            let digits = entries(digits).into_iter();
+            ours.extend(digits.filter(|(strokes, text)| theirs.get(strokes) == Some(text)));
+        }
         let differ = |a: &BTreeMap<Vec<u64>, String>, b: &BTreeMap<Vec<u64>, String>| {
             let only = a.iter().filter(|(k, v)| b.get(*k) != Some(v));
             only.take(5)
@@ -161,6 +178,7 @@ fn check_entries(
             "{name}: {file}"
         );
     }
+    misread
 }
 
 /// Checks that the keys of the keyboard are those of the plugin.
@@ -174,13 +192,17 @@ fn check_keyboard(name: &str, system: &DataSystem, plover: &Value) {
     }
     let theirs: BTreeMap<String, BTreeSet<String>> =
         serde_json::from_value(plover.clone()).unwrap();
-    assert_eq!(ours, theirs, "{name}");
+    // Midi4Text has a MIDI keyboard only.
+    if !theirs.is_empty() {
+        assert_eq!(ours, theirs, "{name}");
+    }
 }
 
 /// Any strokes: outlines of the dictionaries, some with a key more, and a few keys at random.
 ///
 /// None has the number key with a suffix key. That is a number with the suffix in qlover, where
-/// numbers are a dictionary, and an unknown stroke in Plover.
+/// numbers are a dictionary, and an unknown stroke in Plover. Nor has any only the digit keys of
+/// Russian Trillo, which no outline can name in qlover, and which Plover joins to other digits.
 fn strokes(
     system: &DataSystem,
     outlines: Vec<Vec<u64>>,
@@ -191,7 +213,11 @@ fn strokes(
     let mut extra = system.suffix_keys().to_vec();
     extra.push(Stroke::EMPTY);
     let undo = system.undo_stroke().map_or(1, Stroke::bits);
-    let known = prop::sample::select(outlines);
+    let known = if outlines.is_empty() {
+        random.clone().boxed()
+    } else {
+        prop::sample::select(outlines).boxed()
+    };
     let suffixed = (known.clone(), prop::sample::select(extra)).prop_map(|(mut outline, key)| {
         *outline.last_mut().unwrap() |= key.bits();
         outline
@@ -204,6 +230,9 @@ fn strokes(
     ];
     let number = number_key(system);
     let suffixes = system.suffix_keys().to_vec();
+    let is_digit = |(_, key): &(usize, &LetterWithSide)| key.letter.is_ascii_digit();
+    let digits = system.keyboard().keys.iter().enumerate().filter(is_digit);
+    let digits = digits.map(|(i, _)| i).collect::<Stroke>().bits();
     prop::collection::vec(part, 1..=8).prop_map(move |parts| {
         let mut strokes = parts.concat();
         for bits in &mut strokes {
@@ -212,7 +241,7 @@ fn strokes(
                 *bits &= !number;
             }
         }
-        strokes.retain(|&bits| bits != 0);
+        strokes.retain(|&bits| bits & !digits != 0);
         strokes
     })
 }
@@ -234,16 +263,15 @@ fn compare(name: &str) {
     };
     let (system, dictionaries) = read_system(name);
     let first = plover.read();
-    check_entries(name, &system, &dictionaries, &first["entries"]);
+    let misread = check_entries(name, &system, &dictionaries, &first["entries"]);
     check_keyboard(name, &system, &first["keyboard"]);
 
     let mut outlines = Vec::new();
     for (_, dictionary) in &dictionaries {
-        outlines.extend(
-            dictionary
-                .iter()
-                .map(|(outline, _)| bits_of(outline, system.keyboard())),
-        );
+        let supported = dictionary.iter().filter(|(_, Output::String(text))| {
+            !UNSUPPORTED.iter().any(|part| text.contains(part))
+        });
+        outlines.extend(supported.map(|(outline, _)| bits_of(outline, system.keyboard())));
     }
     outlines.sort_unstable();
     let strategy = strokes(&system, outlines);
@@ -264,6 +292,13 @@ fn compare(name: &str) {
         ..Config::default()
     };
     let result = TestRunner::new(config).run(&strategy, |strokes| {
+        prop_assume!(!misread.iter().any(|outline| {
+            let (last, first) = outline.split_last().unwrap();
+            let mut windows = strokes.windows(outline.len());
+            // The last stroke can have suffix keys too.
+            windows
+                .any(|strokes| strokes.starts_with(first) && strokes[first.len()] & last == *last)
+        }));
         let Some(expected) = plover.borrow_mut().type_strokes(&strokes) else {
             return Err(TestCaseError::reject("Plover raises an error"));
         };
@@ -312,5 +347,16 @@ macro_rules! systems {
 }
 
 systems! {
+    maajik: "maajik",
+    michela: "michela",
+    midi4text: "midi4text",
+    palantype: "palantype",
+    palantype_german: "palantype-german",
+    phenrsteno: "phenrsteno",
     polish_pss: "polish-pss",
+    regenpfeifer: "regenpfeifer",
+    russian_trillo: "russian-trillo",
+    spanish_eo: "spanish-eo",
+    stenobee: "stenobee",
+    vipe: "vipe",
 }

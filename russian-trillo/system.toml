@@ -1,0 +1,85 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "Russian Trillo"
+version = "0.0.2"
+
+keys = "1- 2- 3- 4- 5- 6- 7- 8- 9- 0- Х- Ц- Ф- С- Т- П- В- К- М- Р- Н- Е- Ё * О -А -И -С -Р -Т -Л -В -К -М -Н -Й -Ъ"
+implicit_hyphen_keys = "Е- Ё * О -А -И"
+undo_stroke = "*"
+
+[keymaps.plover_hid]
+1- = ["#2"]
+2- = ["#3"]
+3- = ["#4"]
+4- = ["#5"]
+5- = ["#6"]
+6- = ["#7"]
+7- = ["#8"]
+8- = ["#9"]
+9- = ["#A"]
+0- = ["#B"]
+"Х-" = ["X1"]
+"Ц-" = ["X2"]
+"Ф-" = ["S1-"]
+"С-" = ["S2-"]
+"Т-" = ["T-"]
+"П-" = ["K-"]
+"В-" = ["P-"]
+"К-" = ["W-"]
+"М-" = ["H-"]
+"Р-" = ["R-"]
+"Н-" = ["A-"]
+"Е-" = ["O-"]
+"Ё" = ["*1"]
+"*" = ["*2"]
+"О" = ["X3"]
+"-А" = ["-E"]
+"-И" = ["-U"]
+"-С" = ["-F"]
+"-Р" = ["-R"]
+"-Т" = ["-P"]
+"-Л" = ["-B"]
+"-В" = ["-L"]
+"-К" = ["-G"]
+"-М" = ["-T"]
+"-Н" = ["-S"]
+"-Й" = ["-D"]
+"-Ъ" = ["-Z"]
+
+[keymaps.keyboard]
+1- = ["1"]
+2- = ["2"]
+3- = ["3"]
+4- = ["4"]
+5- = ["5"]
+6- = ["6"]
+7- = ["7"]
+8- = ["8"]
+9- = ["9"]
+0- = ["0"]
+"Х-" = ["q"]
+"Ц-" = ["a"]
+"Ф-" = ["w"]
+"С-" = ["s"]
+"Т-" = ["e"]
+"П-" = ["d"]
+"В-" = ["r"]
+"К-" = ["f"]
+"М-" = ["t"]
+"Р-" = ["g"]
+"Н-" = ["v"]
+"Е-" = ["b"]
+"Ё" = ["y"]
+"*" = ["h"]
+"О" = ["n"]
+"-А" = ["m"]
+"-И" = [","]
+
+[dictionaries]
+default = [
+  "russian-trillo:plover_russian_trillo/dictionaries/trillo_suffixes.json",
+  "russian-trillo:plover_russian_trillo/dictionaries/trillo_prefixes.json",
+  "russian-trillo:plover_russian_trillo/dictionaries/trillo_roots.json",
+]

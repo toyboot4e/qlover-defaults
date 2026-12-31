@@ -20,7 +20,7 @@ fetch:
 # Compares the system files with the Plover plugins that they come from.
 check-scripts: fetch
     python3 scripts/check_plover.py
-    python3 scripts/write_systems.py --check
+    "${PLOVER_STROKE_PYTHON:-python3}" scripts/write_systems.py --check
 
 # Runs all tests.
 test: test-systems test-plover mejiro::test

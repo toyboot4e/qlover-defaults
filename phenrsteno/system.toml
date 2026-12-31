@@ -1,0 +1,90 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "Phenrsteno"
+version = "0.2.3"
+
+keys = "# X- s- p- b- t- d- w- r- a- e- * -I -U -f -n -t -d -S -g -l -z -i -x"
+implicit_hyphen_keys = "a- e- * -I -U"
+undo_stroke = "*"
+suffix_keys = ["-z", "-g", "-d", "-x", "-i", "-l", "-S", "-n", "-f"]
+
+[keymaps.plover_hid]
+"#" = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#A"]
+X- = ["S1-"]
+s- = ["S2-"]
+p- = ["T-"]
+b- = ["K-"]
+t- = ["P-"]
+d- = ["W-"]
+w- = ["H-"]
+r- = ["R-"]
+a- = ["A-"]
+e- = ["O-"]
+"*" = ["*1", "*2", "*3", "*4"]
+-I = ["-E"]
+-U = ["-U"]
+-f = ["-F"]
+-n = ["-R"]
+-t = ["-P"]
+-d = ["-B"]
+-S = ["-L"]
+-g = ["-G"]
+-l = ["-T"]
+-z = ["-S"]
+-i = ["-D"]
+-x = ["-Z"]
+
+[orthography]
+rules = [
+  ['^(.*[aeiou]c) \^ ly$', '${1}ally'],
+  ['^(.+[aeioubmnp])le \^ ly$', '${1}ly'],
+  ['^(.*t)e \^ (ry|ary)$', '${1}ory'],
+  ['^(.+)m \^ tor(y|ily)$', '${1}mator${2}'],
+  ['^(.+)se \^ ar(y|ies)$', '${1}sor${2}'],
+  ['^(.*[naeiou])te? \^ cy$', '${1}cy'],
+  ['^(.*(?:s|sh|x|z|zh)) \^ s$', '${1}es'],
+  ['^((?:.*(?:oa|ea|i|ee|oo|au|ou|l|n|t)|(?:.*[^a])?r|(?:.*[^gin])?ar)ch) \^ s$', '${1}es'],
+  ['^(.+[bcdfghjklmnpqrstvwxz])y \^ s$', '${1}ies'],
+  ['^(.+)ie \^ ing$', '${1}ying'],
+  ['^(.+[cdfghlmnpr])y \^ ist$', '${1}ist'],
+  ['^(.+[bcdfghjklmnpqrstvwxz])y \^ ([a-hj-xz].*)$', '${1}i${2}'],
+  ['^(.+)te \^ en$', '${1}tten'],
+  ['^(.+[ae]) \^ e(n|ns)$', '${1}${2}'],
+  ['^(.+)y \^ (ial|ially)$', '${1}${2}'],
+  ['^(.+)i \^ if(y|ying|ied|ies|ication|ications)$', '${1}if${2}'],
+  ['^(.+)ic \^ (ical|ically)$', '${1}${2}'],
+  ['^(.+)ology \^ ic(al|ally)$', '${1}ologic${2}'],
+  ['^(.*)ry \^ ica(l|lly|lity)$', '${1}rica${2}'],
+  ['^(.*[l]) \^ is(t|ts)$', '${1}is${2}'],
+  ['^(.*)ry \^ ity$', '${1}rity'],
+  ['^(.*)l \^ ity$', '${1}lity'],
+  ['^(.+)rm \^ tiv(e|ity|ities)$', '${1}rmativ${2}'],
+  ['^(.+)e \^ tiv(e|ity|ities)$', '${1}ativ${2}'],
+  ['^(.+)y \^ iz(e|es|ing|ed|er|ers|ation|ations|able|ability)$', '${1}iz${2}'],
+  ['^(.+)y \^ is(e|es|ing|ed|er|ers|ation|ations|able|ability)$', '${1}is${2}'],
+  ['^(.+)al \^ iz(e|ed|es|ing|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}aliz${2}'],
+  ['^(.+)al \^ is(e|ed|es|ing|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}alis${2}'],
+  ['^(.+)ar \^ iz(e|ed|es|ing|er|ers|ation|ations|m|ms)$', '${1}ariz${2}'],
+  ['^(.+)ar \^ is(e|ed|es|ing|er|ers|ation|ations|m|ms)$', '${1}aris${2}'],
+  ['^(.*[lmnty]) \^ iz(e|es|ing|ed|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}iz${2}'],
+  ['^(.*[lmnty]) \^ is(e|es|ing|ed|er|ers|ation|ations|m|ms|able|ability|abilities)$', '${1}is${2}'],
+  ['^(.+)al \^ olog(y|ist|ists|ical|ically)$', '${1}olog${2}'],
+  ['^(.+)(ar|er|or) \^ ish$', '${1}${2}ish'],
+  ['^(.+e)e \^ (e.+)$', '${1}${2}'],
+  ['^(.+[bcdfghjklmnpqrstuvwxz])e \^ ([aeiouy].*)$', '${1}${2}'],
+  ['^(.*(?:[bcdfghjklmnprstvwxyz]|qu)[aeiou])([bcdfgklmnprtvz]) \^ ([aeiouy].*)$', '${1}${2}${2}${3}'],
+]
+aliases = { able = "ible", ability = "ibility" }
+word_list = "american_english_words.txt"
+
+[dictionaries]
+default = [
+  "phenrsteno:json/commands.json",
+  "phenrsteno:json/punctuation.json",
+  "phenrsteno:json/verbatim.json",
+  "phenrsteno:json/vocabulary.json",
+  "digits.json",
+  "numbers.json",
+]

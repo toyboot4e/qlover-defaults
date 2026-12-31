@@ -26,7 +26,7 @@ import types
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
-from systems import PLOVER, SOURCES, SYSTEMS, load, plover_keymap, system_file  # noqa: E402
+from systems import PLOVER, SOURCES, SYSTEMS, implicit_hyphen_keys, load, plover_keymap, system_file  # noqa: E402
 
 sys.path.insert(0, str(PLOVER))
 
@@ -113,6 +113,7 @@ if definition.ORTHOGRAPHY_WORDLIST:
     fields = path.read_text(encoding="utf-8").split()
     words = dict(zip(fields[::2], map(int, fields[1::2])))
 definition.ORTHOGRAPHY_WORDLIST = None
+definition.IMPLICIT_HYPHEN_KEYS = implicit_hyphen_keys(definition)
 registry.register_plugin("system", name, definition)
 system.setup(name)
 system.ORTHOGRAPHY_WORDS = words
@@ -148,9 +149,11 @@ def strokes_of(outline):
         return None
 
 
+# Plover needs none of the dictionaries that stand for its digits.
+files = [d for d in SYSTEMS[name].dictionaries if d not in ("numbers.json", "digits.json")]
 entries = {}
 stack = []
-for file in SYSTEMS[name].dictionaries:
+for file in files:
     parsed = {}
     for outline, text in read(file).items():
         strokes = strokes_of(outline)

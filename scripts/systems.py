@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
 PLOVER = SOURCES / "plover"
 
+
 @dataclasses.dataclass(frozen=True)
 class System:
     """System of a Plover plugin."""
@@ -26,11 +27,90 @@ class System:
     # Dictionaries in the order of precedence, as the system file names them.
     dictionaries: tuple[str, ...] = ()
     word_list: str | None = None
-    # Keymap of Plover that the one of Plover HID follows.
+    # Keymap of Plover that the one of Plover HID follows. That of `Keyboard` goes by the places of the keys.
     machine: str = "Gemini PR"
 
 
+def under(source, folder, *names):
+    return tuple(f"{source}:{folder}/{name}" for name in names)
+
+
 SYSTEMS = {
+    "maajik": System(
+        "MaaJik",
+        "1.0.0",
+        "maajik.system",
+        SOURCES / "maajik",
+        under(
+            "maajik",
+            "maajik/dictionaries",
+            "commands.json",
+            "punctuation.json",
+            "briefs.json",
+            "cangjie.json",
+            "base.json",
+        )
+        + ("numbers.json",),
+    ),
+    "michela": System(
+        "Michela",
+        "2.0.0",
+        "plover_michela.system",
+        SOURCES / "michela",
+        under(
+            "michela",
+            "plover_michela/assets",
+            "michela_punteggiaturacomandi.json",
+            "michela_numeri.json",
+            "michela_sillabico.json",
+            "michela_principale.json",
+        ),
+        word_list="italian_words.txt",
+        machine="Keyboard",
+    ),
+    "midi4text": System(
+        "Midi4Text",
+        "0.0.5",
+        "plover_midi4text.system",
+        SOURCES / "midi4text",
+        under(
+            "midi4text", "plover_midi4text/dictionaries", "midi4text_briefs.json", "midi4text_main.json"
+        ),
+        machine="Michela",
+    ),
+    "palantype": System(
+        "Possum Palantype",
+        "0.7.0",
+        "plover_palantype.system",
+        SOURCES / "palantype",
+        under("palantype", "plover_palantype/dictionaries", "palan_sample.json"),
+    ),
+    "palantype-german": System(
+        "Possum Palantype German",
+        "0.0.25",
+        "plover_palantype_german.system",
+        SOURCES / "palantype-german",
+        under(
+            "palantype-german",
+            "plover_palantype_german/dictionaries",
+            "palan_de_user.json",
+            "palan_spelling.json",
+            "palan_numbers.json",
+            "palantype_de.json",
+        ),
+    ),
+    "phenrsteno": System(
+        "Phenrsteno",
+        "0.2.3",
+        "plover_phenrsteno",
+        SOURCES / "phenrsteno" / "plugin",
+        under(
+            "phenrsteno", "json", "commands.json", "punctuation.json", "verbatim.json", "vocabulary.json"
+        )
+        + ("digits.json", "numbers.json"),
+        word_list="american_english_words.txt",
+        machine="Keyboard",
+    ),
     "polish-pss": System(
         "PSS",
         "1.0.4",
@@ -45,6 +125,84 @@ SYSTEMS = {
             "pss-przyrostki-bazowe.json",
             "pss-rdzenie-bazowe.json",
         ),
+    ),
+    "regenpfeifer": System(
+        "Regenpfeifer",
+        "1.2.0",
+        "plover_regenpfeifer.system",
+        SOURCES / "regenpfeifer",
+        under(
+            "regenpfeifer",
+            "plover_regenpfeifer/dictionaries",
+            "commands.json",
+            "punctuation.json",
+            "fingerspelling.json",
+            "suffixes.json",
+            "interjections.json",
+            "regenpfeifer_main.json",
+        ),
+        machine="Plover HID",
+    ),
+    "russian-trillo": System(
+        "Russian Trillo",
+        "0.0.2",
+        "plover_russian_trillo.system",
+        SOURCES / "russian-trillo",
+        under(
+            "russian-trillo",
+            "plover_russian_trillo/dictionaries",
+            "trillo_suffixes.json",
+            "trillo_prefixes.json",
+            "trillo_roots.json",
+        ),
+        machine="Treal",
+    ),
+    "spanish-eo": System(
+        "Spanish System (eo variant)",
+        "0.3.0",
+        "plover_spanish_system_eo_variant.system",
+        SOURCES / "spanish-eo",
+        under(
+            "spanish-eo",
+            "plover_spanish_system_eo_variant/dictionaries",
+            "spanish_eo_10_articles.json",
+            "spanish_eo_20_main.json",
+        ),
+    ),
+    "stenobee": System(
+        "StenoBee",
+        "0.8.24",
+        "stenobee",
+        SOURCES / "stenobee",
+        under(
+            "stenobee",
+            "stenobee/assets",
+            "StenoBee-Core.json",
+            "StenoBee-Common.json",
+            "StenoBee-Proper-Nouns.json",
+            "StenoBee-Alt_Ergo_Numbers.json",
+            "StenoBee-Symbols&Spelling.json",
+            "StenoBee-Modifiers.json",
+            "StenoBeeNiche-Mathematics-[MSHTC].json",
+            "StenoBeeNiche-Pokemon-[KPMN].json",
+            "StenoBeeNiche-Emoji-[MJ].json",
+            "StenoBeeNiche-Minecraft-[MTCNRF].json",
+            "StenoBeeNiche-Mineral-[MLNR].json",
+            "StenoBeeNiche-Chemistry-[MSHTCR].json",
+            "StenoBeeNiche-Music&Instruments-[MSTCNRD].json",
+            "StenoBeeNiche-ModeSetSpace-[PMSTCD].json",
+        ),
+        machine="Keyboard",
+    ),
+    "vipe": System(
+        "Vipe Norwegian steno",
+        "1.2.9",
+        "plover_vipe.system",
+        SOURCES / "vipe",
+        under(
+            "vipe", "plover_vipe/dictionaries", "vipe_hoved-ordbok.json", "vipe_commands.json"
+        ),
+        word_list="vipe:plover_vipe/dictionaries/norske_ord.txt",
     ),
 }
 
@@ -70,6 +228,21 @@ def load(name):
     return importlib.import_module(SYSTEMS[name].module)
 
 
+def implicit_hyphen_keys(module):
+    """Returns the keys that need no hyphen, in steno order.
+
+    Plover refuses some plugins today, which list digits too, or keys that are not in a row. Of these, the longest row
+    is taken.
+    """
+    rows = [[]]
+    for key in module.KEYS:
+        if key in module.IMPLICIT_HYPHEN_KEYS:
+            rows[-1].append(key)
+        elif rows[-1]:
+            rows.append([])
+    return max(rows, key=len)
+
+
 # Plover HID key that each key of the keyboard stands for in qlover.
 PLACES = dict(
     zip(
@@ -79,6 +252,12 @@ PLACES = dict(
     )
 )
 HID = {*PLACES.values(), *(f"X{i}" for i in range(1, 27))}
+
+# Keys of a Treal machine that Plover HID has under other names.
+RENAMED = {
+    "Treal": {"X1-": ("X1",), "X2-": ("X2",)},
+}
+
 
 def names(keys):
     return (keys,) if isinstance(keys, str) else tuple(keys)
@@ -94,8 +273,19 @@ def plover_keymap(module, machine):
 
 def hid_keymap(name, module):
     """Returns the Plover HID keys that press each steno key, by the keymap of another machine if need be."""
-    keys = plover_keymap(module, SYSTEMS[name].machine)
-    hid = {key: tuple(k for k in ks if k in HID) for key, ks in keys.items()}
+    machine = SYSTEMS[name].machine
+    if machine == "Michela":
+        # The keys of the MIDI keyboard have no place on other machines, but the letters are those of Michela.
+        michela = plover_keymap(load("michela"), "Keyboard")
+        keys = {key: michela[key] for key in module.KEYS if key in michela}
+        machine = "Keyboard"
+    else:
+        keys = plover_keymap(module, machine)
+    if machine == "Keyboard":
+        spare = (f"X{i}" for i in range(1, 27))
+        return {key: tuple(PLACES.get(k) or next(spare) for k in ks) for key, ks in keys.items()}
+    renamed = RENAMED.get(machine, {})
+    hid = {key: tuple(h for k in ks for h in renamed.get(k, (k,)) if h in HID) for key, ks in keys.items()}
     return {key: ks for key, ks in hid.items() if ks}
 
 

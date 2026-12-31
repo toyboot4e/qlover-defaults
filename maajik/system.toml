@@ -1,0 +1,47 @@
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+# Written by `scripts/write_systems.py` from the Plover plugin.
+
+format = 1
+name = "MaaJik"
+version = "1.0.0"
+
+keys = "# H- S- D- G- B- a- i- e- *- g- n- -H -S -D -G -B -a -i -e -* -g -n"
+undo_stroke = "*-*"
+
+[keymaps.plover_hid]
+"#" = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#A", "#B", "#C"]
+H- = ["S1-"]
+S- = ["S2-"]
+D- = ["T-"]
+G- = ["K-"]
+B- = ["P-"]
+a- = ["W-"]
+i- = ["H-"]
+e- = ["R-"]
+"*-" = ["*1", "*2"]
+g- = ["A-"]
+n- = ["O-"]
+-H = ["-T"]
+-S = ["-S"]
+-D = ["-L"]
+-G = ["-G"]
+-B = ["-P"]
+-a = ["-B"]
+-i = ["-F"]
+-e = ["-R"]
+"-*" = ["*3", "*4"]
+-g = ["-U"]
+-n = ["-E"]
+
+[keymaps.keyboard]
+"#" = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+
+[dictionaries]
+default = [
+  "maajik:maajik/dictionaries/commands.json",
+  "maajik:maajik/dictionaries/punctuation.json",
+  "maajik:maajik/dictionaries/briefs.json",
+  "maajik:maajik/dictionaries/cangjie.json",
+  "maajik:maajik/dictionaries/base.json",
+  "numbers.json",
+]
