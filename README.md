@@ -14,6 +14,9 @@ its tables. `plugin.toml` lists them, and the projects that qlover fetches the o
 | [regenpfeifer](regenpfeifer)             | Regenpfeifer, for German                        | GPL-3.0-or-later                                                                   |
 | [vipe](vipe)                             | Vipe, for Norwegian                             | GPL-3.0-or-later                                                                   |
 
+[harri-numbers](harri-numbers) is a dictionary of numbers for English Stenotype and Lapwing, after Harri_numbers, which has
+no license.
+
 The repository as a whole is under the GPL, version 2 only, in [LICENSE](LICENSE), but for the folders above with a
 license of version 3. Files not derived from the projects above, such as the scripts, the tests and `flake.nix`, are
 [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). `tests/pinchord_lookups.json` is derived from Pinchord and

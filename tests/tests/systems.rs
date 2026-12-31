@@ -54,6 +54,20 @@ fn default_dictionaries_lose_no_entries() {
     }
 }
 
+#[test]
+fn harri_numbers_loses_no_entries() {
+    let text = read("harri-numbers/harri-numbers.json");
+    let entries: BTreeMap<String, String> = serde_json::from_str(&text).unwrap();
+    for name in ["english", "lapwing"] {
+        let dict = StenoDictionary::from_plover_json(&text, system(name).keyboard()).unwrap();
+        assert_eq!(dict.len(), entries.len(), "{name}");
+        // Two digits, two zeros and a pound sign.
+        let outline = Outline(vec!["#POUFRLG".to_owned()]);
+        let output = Output::String("£4400".to_owned());
+        assert_eq!(dict.get(&outline), Some(&output), "{name}");
+    }
+}
+
 /// Checks that the systems of Mejiro load its program, which conjugates a verb across strokes.
 #[test]
 fn mejiro_conjugates_across_strokes() {
