@@ -63,15 +63,19 @@ nix run github:toyboot4e/qlover#with-defaults
 
 ## Checks
 
+With [nix-direnv](https://github.com/nix-community/nix-direnv), the development shell loads on entering the folder, once
+allowed:
+
 ```sh
-nix develop -c just check
+direnv allow
+just check
 ```
 
-It runs the linters and all tests. `just --list` shows the recipes for each of them. Those that need the dictionaries of
-the other projects fetch them into `sources/` first.
+`just check` runs the linters and all tests. `just --list` shows the recipes for each of them. Those that
+need the dictionaries of the other projects fetch them into `sources/` first.
 
 The tests compare the systems with Plover, if `PLOVER_STROKE_PYTHON` is a Python with the package `plover_stroke`, as in
-`nix develop`. `write_systems.py` writes the files of the systems listed in [systems.py](scripts/systems.py) from their
-plugins.
+the development shell. `write_systems.py` writes the files of the systems listed in [systems.py](scripts/systems.py)
+from their plugins.
 
-`nix develop` also installs the Git hooks of `hk.pkl`, which `just lint` runs on all files.
+The development shell also installs the Git hooks of `hk.pkl`, which `just lint` runs on all files.

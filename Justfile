@@ -36,6 +36,6 @@ test: test-systems test-plover mejiro::test
 test-systems *args: fetch
     cargo test --manifest-path tests/Cargo.toml --test systems {{ args }}
 
-# Compares the systems with Plover, if `PLOVER_STROKE_PYTHON` is set, as in `nix develop`.
+# Compares the systems with Plover, if `PLOVER_STROKE_PYTHON` is set, as in the development shell.
 test-plover *args: fetch
     cargo test --manifest-path tests/Cargo.toml --test plover {{ args }}

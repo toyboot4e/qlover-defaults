@@ -1,3 +1,4 @@
+/.direnv
 /result
 # The tests follow the main branch of qlover.
 /tests/Cargo.lock
