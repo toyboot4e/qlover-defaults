@@ -36,7 +36,9 @@ license of version 3. Files not derived from the projects above, such as the scr
 [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). `tests/pinchord_lookups.json` is derived from Pinchord and
 under its license, and `tests/polish_pss_system.py` is a file of PSS under that of `polish-pss`.
 
-The README of each folder tells where the files come from. To update them, change the commit in `plugin.toml`.
+The README of each folder tells where the files come from. `just bump` moves the sources in `plugin.toml` to their newest
+commits, or `just bump <source>` only one. Look at the changes, set the new version in the system file, or in
+[systems.py](scripts/systems.py) if that lists the system, and run `just check` before you commit them.
 
 ## Usage
 

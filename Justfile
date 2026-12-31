@@ -17,6 +17,13 @@ lint:
 fetch:
     cargo run --quiet --manifest-path tests/Cargo.toml --example fetch
 
+# Moves the sources, or only those named, to their newest commits, and writes the system files from them.
+bump *sources:
+    python3 scripts/bump.py {{ sources }}
+    just fetch
+    "${PLOVER_STROKE_PYTHON:-python3}" scripts/write_systems.py
+    treefmt --quiet
+
 # Compares the system files with the Plover plugins that they come from.
 check-scripts: fetch
     python3 scripts/check_plover.py
