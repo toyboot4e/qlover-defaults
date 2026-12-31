@@ -1,7 +1,6 @@
-#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system.json
 # Written by `scripts/write_systems.py` from the Plover plugin.
 
-format = 1
 name = "Possum Palantype"
 version = "0.7.0"
 

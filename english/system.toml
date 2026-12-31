@@ -1,7 +1,6 @@
-#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system.json
 # English Stenotype, as in Plover's `plover/system/english_stenotype.py`.
 
-format = 1
 name = "English Stenotype"
 version = "1.0.0"
 

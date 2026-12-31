@@ -21,7 +21,7 @@ from systems import ROOT, SYSTEMS, system_file
 ENGLISH_DIGITS = dict(
     zip("S- T- P- H- A- O- -F -P -L -T".split(), "1- 2- 3- 4- 5- 0- -6 -7 -8 -9".split())
 )
-SCHEMA = "https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json"
+SCHEMA = "https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system.json"
 CONSONANTS = re.compile(r"\(\[([a-z]+)\]\)\\2")
 
 
@@ -81,7 +81,6 @@ def system_toml(name, module):
         f"#:schema {SCHEMA}",
         "# Written by `scripts/write_systems.py` from the Plover plugin.",
         "",
-        "format = 1",
         f"name = {json.dumps(system.title)}",
         f"version = {json.dumps(system.version)}",
         "",

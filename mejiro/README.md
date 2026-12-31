@@ -3,8 +3,7 @@
 [Mejiro](https://github.com/JEEBIS27/Mejiro_Engine), a system for Japanese by JEEBIS27, under the GPL, version 3 or
 later, in [LICENSE.txt](LICENSE.txt). The keymap is that of [Plover_Mejiro](https://github.com/JEEBIS27/Plover_Mejiro).
 
-There are no dictionaries. `mejiro.wasm` is a WebAssembly module with the engine, built from `src`. It needs a qlover that
-reads format 2 of system files.
+There are no dictionaries. `mejiro.wasm` is a WebAssembly module with the engine, built from `src`.
 
 | System        | Types                                                 |
 |---------------|-------------------------------------------------------|

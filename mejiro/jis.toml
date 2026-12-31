@@ -1,7 +1,6 @@
-#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-2.json
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system.json
 
 # Mejiro that types the kana keys of a JIS keyboard for an input method.
-format = 2
 name = "Mejiro (JIS kana)"
 version = "0.1.0"
 

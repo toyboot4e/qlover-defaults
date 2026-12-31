@@ -1,6 +1,4 @@
-#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/plugin-1.json
-
-format = 1
+#:schema https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/plugin.json
 
 [systems]
 english = "english/system.toml"
