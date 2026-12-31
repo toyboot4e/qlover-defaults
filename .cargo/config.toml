@@ -1,0 +1,10 @@
+# GCC may come first in the path on macOS, and does not find the headers and libraries of the system.
+[env]
+CC_aarch64_apple_darwin = "/usr/bin/cc"
+CC_x86_64_apple_darwin = "/usr/bin/cc"
+
+[target.aarch64-apple-darwin]
+linker = "/usr/bin/cc"
+
+[target.x86_64-apple-darwin]
+linker = "/usr/bin/cc"

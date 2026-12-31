@@ -45,18 +45,14 @@ nix run github:toyboot4e/qlover#with-defaults
 ## Checks
 
 ```sh
-qlover plugin fetch . # the dictionaries of the other projects, into sources/
-cargo test --manifest-path tests/Cargo.toml # with qlover
-python3 scripts/check_plover.py
-python3 scripts/write_systems.py --check
+nix develop -c just check
 ```
 
-The tests compare the systems with Plover, if `PLOVER_STROKE_PYTHON` is a Python with the package `plover_stroke`.
-`write_systems.py` writes the files of the systems listed in [systems.py](scripts/systems.py) from
-their plugins.
+It runs the linters and all tests. `just --list` shows the recipes for each of them. Those that need the dictionaries of
+the other projects fetch them into `sources/` first.
 
-`nix develop` installs the Git hooks of `hk.pkl`. To run them on all files:
+The tests compare the systems with Plover, if `PLOVER_STROKE_PYTHON` is a Python with the package `plover_stroke`, as in
+`nix develop`. `write_systems.py` writes the files of the systems listed in [systems.py](scripts/systems.py) from their
+plugins.
 
-```sh
-nix develop -c hk check --all
-```
+`nix develop` also installs the Git hooks of `hk.pkl`, which `just lint` runs on all files.
