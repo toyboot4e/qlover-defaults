@@ -9,9 +9,7 @@ its tables. `plugin.toml` lists them, and the projects that qlover fetches the o
 | [lapwing](lapwing)                       | Lapwing, from plover-lapwing-aio                | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
 | [pinchord](pinchord)                     | Pinchord Beta 31                                | GPL-2.0, with the orthography rules of Plover                                      |
 | [mejiro](mejiro)                         | Mejiro, for Japanese                            | GPL-3.0-or-later                                                                   |
-| [palantype](palantype)                   | Palantype, for English                          | GPL-2.0-or-later                                                                   |
 | [polish-pss](polish-pss)                 | PSS, for Polish                                 | GPL-3.0                                                                            |
-| [regenpfeifer](regenpfeifer)             | Regenpfeifer, for German                        | GPL-3.0-or-later                                                                   |
 
 [harri-numbers](harri-numbers) is a dictionary of numbers for English Stenotype and Lapwing, after Harri_numbers, which has
 no license.

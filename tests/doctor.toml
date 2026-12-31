@@ -17,14 +17,8 @@ system = "mejiro-jis"
 [profiles.mejiro-kana]
 system = "mejiro-kana"
 
-[profiles.palantype]
-system = "palantype"
-
 [profiles.polish-pss]
 system = "polish-pss"
-
-[profiles.regenpfeifer]
-system = "regenpfeifer"
 
 [profiles.harri-numbers]
 dictionaries = ["plugin:harri-numbers", "system:plover:plover/assets/main.json"]

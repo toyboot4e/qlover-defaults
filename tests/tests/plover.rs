@@ -312,7 +312,5 @@ macro_rules! systems {
 }
 
 systems! {
-    palantype: "palantype",
     polish_pss: "polish-pss",
-    regenpfeifer: "regenpfeifer",
 }

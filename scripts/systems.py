@@ -30,18 +30,7 @@ class System:
     machine: str = "Gemini PR"
 
 
-def under(source, folder, *names):
-    return tuple(f"{source}:{folder}/{name}" for name in names)
-
-
 SYSTEMS = {
-    "palantype": System(
-        "Possum Palantype",
-        "0.7.0",
-        "plover_palantype.system",
-        SOURCES / "palantype",
-        under("palantype", "plover_palantype/dictionaries", "palan_sample.json"),
-    ),
     "polish-pss": System(
         "PSS",
         "1.0.4",
@@ -56,23 +45,6 @@ SYSTEMS = {
             "pss-przyrostki-bazowe.json",
             "pss-rdzenie-bazowe.json",
         ),
-    ),
-    "regenpfeifer": System(
-        "Regenpfeifer",
-        "1.2.0",
-        "plover_regenpfeifer.system",
-        SOURCES / "regenpfeifer",
-        under(
-            "regenpfeifer",
-            "plover_regenpfeifer/dictionaries",
-            "commands.json",
-            "punctuation.json",
-            "fingerspelling.json",
-            "suffixes.json",
-            "interjections.json",
-            "regenpfeifer_main.json",
-        ),
-        machine="Plover HID",
     ),
 }
 
