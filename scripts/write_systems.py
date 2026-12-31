@@ -52,7 +52,7 @@ def rules_of(module):
 
 
 def english_orthography():
-    text = (ROOT / "english" / "system.toml").read_text(encoding="utf-8")
+    text = system_file("english").read_text(encoding="utf-8")
     return re.search(r"^\[orthography\]\n.*?^\]\n", text, re.M | re.S)[0]
 
 

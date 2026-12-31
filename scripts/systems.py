@@ -209,7 +209,7 @@ SYSTEMS = {
 
 def system_file(name):
     """Returns the path of a system file."""
-    return ROOT / name / "system.toml"
+    return ROOT / "plugins" / name / "system.toml"
 
 
 def load(name):

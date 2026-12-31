@@ -1,4 +1,4 @@
-"""Compares english/system.toml with Plover's English Stenotype system.
+"""Compares plugins/english/system.toml with Plover's English Stenotype system.
 
 It reads the source `plover` that `qlover plugin fetch` gets, or another checkout in `PLOVER_SRC`. The module of the
 system is read on its own, without importing Plover.
@@ -15,7 +15,7 @@ source = os.environ.get("PLOVER_SRC", root / "sources" / "plover")
 path = pathlib.Path(source, "plover", "system", "english_stenotype.py")
 plover = runpy.run_path(str(path))
 systems = {
-    name: tomllib.loads((root / name / "system.toml").read_text(encoding="utf-8"))
+    name: tomllib.loads((root / "plugins" / name / "system.toml").read_text(encoding="utf-8"))
     for name in ["english", "lapwing", "pinchord"]
 }
 english = systems["english"]

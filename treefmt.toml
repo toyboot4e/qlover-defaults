@@ -16,4 +16,4 @@ includes = ["*.md"]
 [formatter.toml]
 command = "tombi"
 options = ["format", "--offline"]
-includes = ["treefmt.toml", "tombi.toml", "plugin.toml", "*/system.toml", "mejiro/jis.toml", "mejiro/kana.toml", "tests/doctor.toml"]
+includes = ["treefmt.toml", "tombi.toml", "plugin.toml", "plugins/*/system.toml", "plugins/mejiro/jis.toml", "plugins/mejiro/kana.toml", "tests/doctor.toml"]

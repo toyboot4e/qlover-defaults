@@ -1,34 +1,35 @@
 # qlover-defaults
 
-Plugin of [qlover](https://github.com/toyboot4e/qlover) with stenography systems, each a folder with a `system.toml` and
-its tables. `plugin.toml` lists them, and the projects that qlover fetches the other dictionaries from.
+Plugin of [qlover](https://github.com/toyboot4e/qlover) with stenography systems, each a folder in
+`plugins` with a `system.toml` and its tables. `plugin.toml` lists them, and the projects that qlover fetches the other
+dictionaries from.
 
-| Folder                                   | System                                          | License                                                                            |
-|------------------------------------------|-------------------------------------------------|------------------------------------------------------------------------------------|
-| [english](english)                       | English Stenotype, from Plover                  | GPL-2.0-or-later                                                                   |
-| [lapwing](lapwing)                       | Lapwing, from plover-lapwing-aio                | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
-| [pinchord](pinchord)                     | Pinchord Beta 31                                | GPL-2.0, with the orthography rules of Plover                                      |
-| [mejiro](mejiro)                         | Mejiro, for Japanese                            | GPL-3.0-or-later                                                                   |
-| [polish-pss](polish-pss)                 | PSS, for Polish                                 | GPL-3.0                                                                            |
+| Folder                           | System                           | License                                                                            |
+|----------------------------------|----------------------------------|------------------------------------------------------------------------------------|
+| [english](plugins/english)       | English Stenotype, from Plover   | GPL-2.0-or-later                                                                   |
+| [lapwing](plugins/lapwing)       | Lapwing, from plover-lapwing-aio | MIT, and GPL-2.0-or-later for the orthography rules of Plover in its `system.toml` |
+| [pinchord](plugins/pinchord)     | Pinchord Beta 31                 | GPL-2.0, with the orthography rules of Plover                                      |
+| [mejiro](plugins/mejiro)         | Mejiro, for Japanese             | GPL-3.0-or-later                                                                   |
+| [polish-pss](plugins/polish-pss) | PSS, for Polish                  | GPL-3.0                                                                            |
 
 Qlover downloads the dictionaries of these only when asked to, in the tab of the plugins or with
 `qlover plugin fetch qlover-defaults <folder>`:
 
-| Folder                               | System                            | License            |
-|--------------------------------------|-----------------------------------|--------------------|
-| [maajik](maajik)                     | MaaJik, for Cantonese             | MIT                |
-| [michela](michela)                   | Michela, for Italian              | GPL-2.0-or-later   |
-| [midi4text](midi4text)               | Midi4Text, for English            | GPL-3.0-or-later   |
-| [palantype](palantype)               | Palantype, for English            | GPL-2.0-or-later   |
-| [palantype-german](palantype-german) | Palantype by percidae, for German | GPL-2.0-or-later   |
-| [phenrsteno](phenrsteno)             | Phenrsteno, for English           | GPL-2.0            |
-| [regenpfeifer](regenpfeifer)         | Regenpfeifer, for German          | GPL-3.0-or-later   |
-| [russian-trillo](russian-trillo)     | Russian Trillo                    | GPL-2.0-or-later   |
-| [spanish-eo](spanish-eo)             | Spanish, EO variant               | GPL-2.0-or-later   |
-| [stenobee](stenobee)                 | StenoBee, for English             | none in the plugin |
-| [vipe](vipe)                         | Vipe, for Norwegian               | GPL-3.0-or-later   |
+| Folder                                       | System                            | License            |
+|----------------------------------------------|-----------------------------------|--------------------|
+| [maajik](plugins/maajik)                     | MaaJik, for Cantonese             | MIT                |
+| [michela](plugins/michela)                   | Michela, for Italian              | GPL-2.0-or-later   |
+| [midi4text](plugins/midi4text)               | Midi4Text, for English            | GPL-3.0-or-later   |
+| [palantype](plugins/palantype)               | Palantype, for English            | GPL-2.0-or-later   |
+| [palantype-german](plugins/palantype-german) | Palantype by percidae, for German | GPL-2.0-or-later   |
+| [phenrsteno](plugins/phenrsteno)             | Phenrsteno, for English           | GPL-2.0            |
+| [regenpfeifer](plugins/regenpfeifer)         | Regenpfeifer, for German          | GPL-3.0-or-later   |
+| [russian-trillo](plugins/russian-trillo)     | Russian Trillo                    | GPL-2.0-or-later   |
+| [spanish-eo](plugins/spanish-eo)             | Spanish, EO variant               | GPL-2.0-or-later   |
+| [stenobee](plugins/stenobee)                 | StenoBee, for English             | none in the plugin |
+| [vipe](plugins/vipe)                         | Vipe, for Norwegian               | GPL-3.0-or-later   |
 
-[harri-numbers](harri-numbers) is a dictionary of numbers for English Stenotype and Lapwing, after Harri_numbers, which has
+[harri-numbers](plugins/harri-numbers) is a dictionary of numbers for English Stenotype and Lapwing, after Harri_numbers, which has
 no license.
 
 The repository as a whole is under the GPL, version 2 only, in [LICENSE](LICENSE), but for the folders above with a

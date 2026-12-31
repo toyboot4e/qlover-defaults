@@ -2,31 +2,31 @@ amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
 // Copies from other projects stay as they are.
-exclude = List("**/LICENSE.txt", "polish-pss/*.json", "tests/polish_pss_system.py")
+exclude = List("**/LICENSE.txt", "plugins/polish-pss/*.json", "tests/polish_pss_system.py")
 
 steps {
     // Formats as `treefmt.toml` tells. It has no check, as treefmt cannot check without formatting.
     ["treefmt"] {
-        glob = List("**/*.rs", "**/*.nix", "**/*.md", "treefmt.toml", "tombi.toml", "plugin.toml", "*/system.toml", "mejiro/jis.toml", "mejiro/kana.toml", "tests/doctor.toml")
+        glob = List("**/*.rs", "**/*.nix", "**/*.md", "treefmt.toml", "tombi.toml", "plugin.toml", "plugins/*/system.toml", "plugins/mejiro/jis.toml", "plugins/mejiro/kana.toml", "tests/doctor.toml")
         fix = "treefmt --quiet {{files}}"
         exclusive = true
     }
     // Checks the files against the schemas that they name, or only warns if it cannot fetch them.
     ["tombi"] {
-        glob = List("plugin.toml", "*/system.toml", "mejiro/jis.toml", "mejiro/kana.toml", "tests/doctor.toml")
+        glob = List("plugin.toml", "plugins/*/system.toml", "plugins/mejiro/jis.toml", "plugins/mejiro/kana.toml", "tests/doctor.toml")
         check = "tombi lint {{files}}"
     }
     // Not `tests`, whose build follows the main branch of qlover and needs its C libraries.
     ["cargo_clippy"] {
-        glob = List("mejiro/**/*.rs", "mejiro/Cargo.toml", "mejiro/Cargo.lock")
-        check = "cargo clippy --manifest-path mejiro/Cargo.toml --locked --all-targets --quiet -- -D warnings"
+        glob = List("plugins/mejiro/**/*.rs", "plugins/mejiro/Cargo.toml", "plugins/mejiro/Cargo.lock")
+        check = "cargo clippy --manifest-path plugins/mejiro/Cargo.toml --locked --all-targets --quiet -- -D warnings"
         env { ["CARGO_TERM_PROGRESS_WHEN"] = "never" }
     }
     // The builtin `just_format` globs `justfile` and needs GNU xargs.
     ["just_fmt"] {
-        glob = List("Justfile", "mejiro/Justfile")
-        check = "just --fmt --check --unstable && just --justfile mejiro/Justfile --fmt --check --unstable"
-        fix = "just --fmt --unstable && just --justfile mejiro/Justfile --fmt --unstable"
+        glob = List("Justfile", "plugins/mejiro/Justfile")
+        check = "just --fmt --check --unstable && just --justfile plugins/mejiro/Justfile --fmt --check --unstable"
+        fix = "just --fmt --unstable && just --justfile plugins/mejiro/Justfile --fmt --unstable"
     }
     ["rumdl"] = Builtins.rumdl
     ["gh_actions_lock"] = Builtins.gh_actions_lock

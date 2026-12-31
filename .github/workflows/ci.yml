@@ -41,5 +41,5 @@ jobs:
       - run: |
           PLOVER_STROKE_PYTHON="$RUNNER_TEMP/plover/bin/python" cargo test --manifest-path ../tests/Cargo.toml --config 'patch."https://github.com/toyboot4e/qlover".qlover.path="qlover"'
         working-directory: qlover
-      - run: cargo test --manifest-path ../mejiro/Cargo.toml
+      - run: cargo test --manifest-path ../plugins/mejiro/Cargo.toml
         working-directory: qlover

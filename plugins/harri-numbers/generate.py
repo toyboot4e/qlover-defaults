@@ -1,6 +1,6 @@
 """Writes `harri-numbers.json`, with an entry for each stroke of Harri numbers.
 
-Usage: python3 harri-numbers/generate.py
+Usage: python3 plugins/harri-numbers/generate.py
 """
 
 import itertools

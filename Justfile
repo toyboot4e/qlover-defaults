@@ -1,5 +1,5 @@
 # Recipes of Mejiro, as in `just mejiro build`.
-mod mejiro
+mod mejiro "plugins/mejiro"
 
 # Lists the recipes.
 [private]

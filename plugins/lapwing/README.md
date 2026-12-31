@@ -1,7 +1,7 @@
 # Lapwing
 
 The `lapwing-*` dictionaries are those of [plover-lapwing-aio](https://github.com/aerickt/plover-lapwing-aio), the source
-`lapwing-aio` in [plugin.toml](../plugin.toml), under the MIT license in [LICENSE.txt](LICENSE.txt). `system.toml`
+`lapwing-aio` in [plugin.toml](../../plugin.toml), under the MIT license in [LICENSE.txt](LICENSE.txt). `system.toml`
 follows `plover_lapwing/system.py` of the same commit. Its orthography rules are those of Plover, under the GPL,
 version 2 or later, in [../english/LICENSE.txt](../english/LICENSE.txt).
 
