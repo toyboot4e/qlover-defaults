@@ -8,7 +8,16 @@ publish = false
 path = "lib.rs"
 
 [dev-dependencies]
+proptest = "1"
 qlover = { git = "https://github.com/toyboot4e/qlover" }
 serde_json = "1"
+toml = "1"
+
+# The dictionaries are large.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
 
 [workspace]

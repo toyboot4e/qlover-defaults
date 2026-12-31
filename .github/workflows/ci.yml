@@ -29,10 +29,13 @@ jobs:
       - run: rustup toolchain install && cargo build -p qlover-app --no-default-features
         working-directory: qlover
       - run: qlover/target/debug/qlover plugin fetch .
+      - run: python3 -m venv "$RUNNER_TEMP/plover" && "$RUNNER_TEMP/plover/bin/pip" install plover_stroke==1.1.0
       - run: python3 scripts/check_plover.py
+      - run: python3 scripts/write_systems.py --check
       # The checkout is in a folder of the same name, which is then the folder of plugins.
       - run: QLOVER_PLUGINS=$(dirname "$PWD") qlover/target/debug/qlover --config tests/doctor.toml doctor
-      - run: cargo test --manifest-path ../tests/Cargo.toml --config 'patch."https://github.com/toyboot4e/qlover".qlover.path="qlover"'
+      - run: |
+          PLOVER_STROKE_PYTHON="$RUNNER_TEMP/plover/bin/python" cargo test --manifest-path ../tests/Cargo.toml --config 'patch."https://github.com/toyboot4e/qlover".qlover.path="qlover"'
         working-directory: qlover
       - run: cargo test --manifest-path ../mejiro/Cargo.toml
         working-directory: qlover
