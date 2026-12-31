@@ -19,7 +19,6 @@ ENGLISH_DIGITS = dict(
     zip("S- T- P- H- A- O- -F -P -L -T".split(), "1- 2- 3- 4- 5- 0- -6 -7 -8 -9".split())
 )
 SCHEMA = "https://raw.githubusercontent.com/toyboot4e/qlover/main/schema/system-1.json"
-CONSONANTS = re.compile(r"\(\[([a-z]+)\]\)\\2")
 
 
 def quote(text):
@@ -35,13 +34,10 @@ def array(items):
 
 
 def rules_of(module):
-    """Yields the orthography rules in the syntax of the `regex` crate, without backreferences."""
+    """Yields the orthography rules in the syntax of the `regex` crate."""
     for pattern, replacement in module.ORTHOGRAPHY_RULES:
         replacement = re.sub(r"\\(\d)", r"${\1}", replacement)
-        # A doubled consonant is a rule for each one.
-        doubled = CONSONANTS.search(pattern)
-        for c in doubled[1] if doubled else [None]:
-            yield (CONSONANTS.sub(f"({c}){c}", pattern) if c else pattern), replacement
+        yield pattern, replacement
 
 
 def english_orthography():

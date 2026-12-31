@@ -74,16 +74,6 @@ SYSTEMS = {
         ),
         machine="Plover HID",
     ),
-    "vipe": System(
-        "Vipe Norwegian steno",
-        "1.2.9",
-        "plover_vipe.system",
-        SOURCES / "vipe",
-        under(
-            "vipe", "plover_vipe/dictionaries", "vipe_hoved-ordbok.json", "vipe_commands.json"
-        ),
-        word_list="vipe:plover_vipe/dictionaries/norske_ord.txt",
-    ),
 }
 
 

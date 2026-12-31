@@ -32,9 +32,6 @@ fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
-/// Metas and commands that qlover or Plover without other plugins lacks.
-const UNSUPPORTED: &[&str] = &["{:endelse:", "{:time:"];
-
 /// Plover with the plugin of a system.
 struct Plover {
     /// Lines of strokes.
@@ -242,10 +239,11 @@ fn compare(name: &str) {
 
     let mut outlines = Vec::new();
     for (_, dictionary) in &dictionaries {
-        let supported = dictionary.iter().filter(|(_, Output::String(text))| {
-            !UNSUPPORTED.iter().any(|part| text.contains(part))
-        });
-        outlines.extend(supported.map(|(outline, _)| bits_of(outline, system.keyboard())));
+        outlines.extend(
+            dictionary
+                .iter()
+                .map(|(outline, _)| bits_of(outline, system.keyboard())),
+        );
     }
     outlines.sort_unstable();
     let strategy = strokes(&system, outlines);
@@ -317,5 +315,4 @@ systems! {
     palantype: "palantype",
     polish_pss: "polish-pss",
     regenpfeifer: "regenpfeifer",
-    vipe: "vipe",
 }

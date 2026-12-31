@@ -12,7 +12,6 @@ its tables. `plugin.toml` lists them, and the projects that qlover fetches the o
 | [palantype](palantype)                   | Palantype, for English                          | GPL-2.0-or-later                                                                   |
 | [polish-pss](polish-pss)                 | PSS, for Polish                                 | GPL-3.0                                                                            |
 | [regenpfeifer](regenpfeifer)             | Regenpfeifer, for German                        | GPL-3.0-or-later                                                                   |
-| [vipe](vipe)                             | Vipe, for Norwegian                             | GPL-3.0-or-later                                                                   |
 
 [harri-numbers](harri-numbers) is a dictionary of numbers for English Stenotype and Lapwing, after Harri_numbers, which has
 no license.

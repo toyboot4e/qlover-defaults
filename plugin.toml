@@ -12,7 +12,6 @@ mejiro-kana = "mejiro/kana.toml"
 palantype = "palantype/system.toml"
 polish-pss = "polish-pss/system.toml"
 regenpfeifer = "regenpfeifer/system.toml"
-vipe = "vipe/system.toml"
 
 [dictionaries]
 harri-numbers = "harri-numbers/harri-numbers.json"
@@ -36,7 +35,3 @@ rev = "52b1fee7da67a804829bad0e6ab1613da2b1d40f"
 [sources.regenpfeifer]
 git = "https://github.com/mkrnr/plover_regenpfeifer"
 rev = "60ba514de755b5ac25ff453bc8830130d7280d90"
-
-[sources.vipe]
-git = "https://github.com/nikolasnjerve/Plover__Vipe"
-rev = "7ae7f02b0788390627ae462b929d0d8f9e5cf92f"
