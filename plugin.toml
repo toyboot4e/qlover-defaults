@@ -31,7 +31,7 @@ rev = "05bc415a65292b3d85f9f695caf724ac215c759d"
 
 [sources.lapwing-aio]
 git = "https://github.com/aerickt/plover-lapwing-aio"
-rev = "ba917719aedd6c781794251a7ae555addd434b48"  # 1.5.0
+rev = "ce0ca1a788b40b3b81a30a52b05d580e57b592a9"
 
 [sources.pinchord]
 git = "https://grahp.dev/pinchord.git"
