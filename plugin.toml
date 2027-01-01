@@ -23,6 +23,18 @@ vipe = "plugins/vipe/system.toml"
 [dictionaries]
 harri-numbers = "plugins/harri-numbers/harri-numbers.json"
 
+# The keys of the Mejiro plugin of Plover, which input methods on Linux have to be set to read as
+# turning them on and off.
+[actions.ime_on]
+linux = "Hangul"
+windows = "Hangul"
+macos = "Hiragana"
+
+[actions.ime_off]
+linux = "Hangul_Hanja"
+windows = "Hangul_Hanja"
+macos = "Eisu_toggle"
+
 [sources.plover]
 git = "https://github.com/openstenoproject/plover"
 rev = "05bc415a65292b3d85f9f695caf724ac215c759d"

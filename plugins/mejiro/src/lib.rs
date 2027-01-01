@@ -19,7 +19,7 @@ thread_local! {
 /// Version of the interface of qlover.
 #[unsafe(no_mangle)]
 pub extern "C" fn qlover_abi() -> i32 {
-    1
+    2
 }
 
 /// Returns room for a request.

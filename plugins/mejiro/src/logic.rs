@@ -261,8 +261,10 @@ fn in_syntax(output: &Output) -> String {
     };
     for operation in output.operations() {
         write(operation.byte_offset, &mut written);
-        if let Some(combo) = combo(operation.key) {
-            written.push_str(&format!("{{#{combo}}}"));
+        match act(operation.key) {
+            Some(Act::Press(combo)) => written.push_str(&format!("{{#{combo}}}")),
+            Some(Act::Action(name)) => written.push_str(&format!("{{@{name}}}")),
+            None => {}
         }
     }
     write(text.len(), &mut written);
@@ -272,9 +274,17 @@ fn in_syntax(output: &Output) -> String {
     written
 }
 
-/// Returns the name of a key, or `None` for one that does nothing.
-fn combo(key: Key) -> Option<&'static str> {
-    Some(match key {
+/// What a key of the engine does in qlover.
+enum Act {
+    /// Presses a key combination.
+    Press(&'static str),
+    /// Does an action of the plugin, whose keys depend on the platform and the input method.
+    Action(&'static str),
+}
+
+/// Returns what a key does, or `None` for one that does nothing.
+fn act(key: Key) -> Option<Act> {
+    Some(Act::Press(match key {
         Key::Return => "Return",
         Key::Space => "space",
         Key::Tab => "Tab",
@@ -298,11 +308,11 @@ fn combo(key: Key) -> Option<&'static str> {
         Key::F6 => "F6",
         Key::F7 => "F7",
         Key::F8 => "F8",
-        Key::ImeOn => "ime_on",
-        Key::ImeOff => "ime_off",
+        Key::ImeOn => return Some(Act::Action("ime_on")),
+        Key::ImeOff => return Some(Act::Action("ime_off")),
         // The engine makes no F13 and F14, and there is no other system for Japanese to select.
         Key::None | Key::F13 | Key::F14 | Key::SelectAlternateSystem => return None,
-    })
+    }))
 }
 
 /// Text to turn into keys.
@@ -338,6 +348,8 @@ pub enum Keys {
     Type(String),
     /// Key combination.
     Press(String),
+    /// Action of the plugin.
+    Action(String),
 }
 
 /// Number of characters that the engine renders at a time, whose room is limited.
@@ -411,7 +423,10 @@ fn push_keys(output: &Output, keys: &mut Vec<Keys>) {
     };
     for operation in output.operations() {
         push_text(operation.byte_offset, keys);
-        keys.extend(combo(operation.key).map(|combo| Keys::Press(combo.to_owned())));
+        keys.extend(act(operation.key).map(|act| match act {
+            Act::Press(combo) => Keys::Press(combo.to_owned()),
+            Act::Action(name) => Keys::Action(name.to_owned()),
+        }));
     }
     push_text(text.len(), keys);
 }

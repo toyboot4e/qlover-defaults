@@ -57,7 +57,7 @@ impl Host {
     }
 }
 
-/// Applies the commands that the program writes, with `|` for a key.
+/// Applies the commands that the program writes, with `|` for a key or an action.
 fn apply(text: &str, output: &str) -> String {
     let mut text = text.to_owned();
     for command in output.split_inclusive('}') {
@@ -72,7 +72,7 @@ fn apply(text: &str, output: &str) -> String {
             }
         } else if inside == "#" {
             // It does nothing.
-        } else if inside.starts_with('#') {
+        } else if inside.starts_with(['#', '@']) {
             text.push('|');
         } else {
             let inside = inside.strip_prefix('^').unwrap().strip_suffix('^').unwrap();
@@ -235,6 +235,7 @@ proptest! {
             let keys = reply.keys.into_iter().map(|keys| match keys {
                 Keys::Text(s) | Keys::Type(s) => s,
                 Keys::Press(s) => format!("<{s}>"),
+                Keys::Action(s) => format!("<@{s}>"),
             });
             (keys.collect::<String>(), reply.held)
         };
@@ -283,6 +284,23 @@ fn conjugates_across_strokes() {
         }
         assert_eq!(host.text(), expected, "{strokes:?}");
     }
+}
+
+#[test]
+fn the_input_method_switches_by_the_actions_of_the_plugin() {
+    let output = |stroke: &str| {
+        let request = StrokeRequest {
+            stroke: stroke.to_owned(),
+            state: None,
+            continues: false,
+            undoable: false,
+            mode: None,
+            options: Options::default(),
+        };
+        translate(&request).and_then(|reply| reply.output)
+    };
+    assert_eq!(output("#-t*").as_deref(), Some("{@ime_on}"));
+    assert_eq!(output("#-k*").as_deref(), Some("{@ime_off}"));
 }
 
 #[test]
